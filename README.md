@@ -16,16 +16,19 @@ https://github.com/user-attachments/assets/a7504863-0f69-49fa-b737-e6dae739a19b
 
 ## Running in Gazebo Harmonic (WSL2 / Ubuntu 24.04)
 
-### 1. Launch Gazebo
+### 1. Launch Gazebo (Terminal-1)
 
 ```bash
+rm -rf sub_unit_0_2_rov && git clone https://github.com/ShahariarMutaddain/sub_unit_0_2_rov.git
+cd sub_unit_0_2_rov
 export GZ_SIM_RESOURCE_PATH="$PWD:${GZ_SIM_RESOURCE_PATH}"
 gz sim -r robosub_pond.sdf
 ```
 
-### 2. Run the Teleop Controller
+### 2. Run the Teleop Controller (Terminal-2)
 
 ```bash
+cd sub_unit_0_2_rov
 python3 sub_control.py
 ```
 
