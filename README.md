@@ -1,3 +1,7 @@
+
+
+https://github.com/user-attachments/assets/a7504863-0f69-49fa-b737-e6dae739a19b
+
 # sub_unit_0_2 Underwater ROV (CAD + URDF + Gazebo Harmonic)
 
 4-thruster vectored underwater ROV with 4 ballast tanks (2 upper, 2 lower), 8 ballast pumps (4 upper side-bay, 4 lower rear-mounted), and a 2-jaw front gripper claw.
