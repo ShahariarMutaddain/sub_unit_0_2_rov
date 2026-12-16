@@ -1,0 +1,1135 @@
+<?xml version='1.0' encoding='utf-8'?>
+<robot name="sub_unit_0_2">
+  <material name="anodized_black">
+    <color rgba="0.140 0.140 0.160 1.000" />
+  </material>
+  <material name="hull_slate_clear">
+    <color rgba="0.720 0.780 0.820 0.550" />
+  </material>
+  <material name="ballast_grey">
+    <color rgba="0.480 0.520 0.560 0.850" />
+  </material>
+  <material name="buoyancy_yellow">
+    <color rgba="0.950 0.760 0.150 1.000" />
+  </material>
+  <material name="thruster_lime">
+    <color rgba="0.480 0.840 0.180 1.000" />
+  </material>
+  <material name="prop_red">
+    <color rgba="0.900 0.180 0.140 1.000" />
+  </material>
+  <material name="claw_orange">
+    <color rgba="1.000 0.440 0.080 1.000" />
+  </material>
+  <link name="base_link">
+    <inertial>
+      <origin xyz="-0.003864 0.000000 -0.035492" rpy="0 0 0" />
+      <mass value="8.600128" />
+      <inertia ixx="0.14121674" ixy="0.00000000" ixz="0.00119304" iyy="0.13269228" iyz="0.00000000" izz="0.20686901" />
+    </inertial>
+    <visual name="frame_2020_visual">
+      <origin xyz="0.000000 0.000000 0.000000" rpy="0.000000 0.000000 0.000000" />
+      <geometry>
+        <mesh filename="sub_unit_0_2_meshes/frame_2020.stl" scale="1 1 1" />
+      </geometry>
+      <material name="anodized_black" />
+    </visual>
+    <visual name="center_hull_visual">
+      <origin xyz="0.000000 0.000000 0.000000" rpy="0.000000 0.000000 0.000000" />
+      <geometry>
+        <mesh filename="sub_unit_0_2_meshes/center_hull.stl" scale="1 1 1" />
+      </geometry>
+      <material name="hull_slate_clear" />
+    </visual>
+    <visual name="ballast_system_visual">
+      <origin xyz="0.000000 0.000000 0.000000" rpy="0.000000 0.000000 0.000000" />
+      <geometry>
+        <mesh filename="sub_unit_0_2_meshes/ballast_system.stl" scale="1 1 1" />
+      </geometry>
+      <material name="ballast_grey" />
+    </visual>
+    <visual name="buoyancy_system_visual">
+      <origin xyz="0.000000 0.000000 0.000000" rpy="0.000000 0.000000 0.000000" />
+      <geometry>
+        <mesh filename="sub_unit_0_2_meshes/buoyancy_system.stl" scale="1 1 1" />
+      </geometry>
+      <material name="buoyancy_yellow" />
+    </visual>
+    <visual name="claw_base_visual">
+      <origin xyz="0.000000 0.000000 0.000000" rpy="0.000000 0.000000 0.000000" />
+      <geometry>
+        <mesh filename="sub_unit_0_2_meshes/claw_base.stl" scale="1 1 1" />
+      </geometry>
+      <material name="anodized_black" />
+    </visual>
+    <collision name="center_hull_collision">
+      <origin xyz="0.000000 0.000000 0.000000" rpy="0.000000 1.570796 0.000000" />
+      <geometry>
+        <cylinder radius="0.058000" length="0.358000" />
+      </geometry>
+    </collision>
+    <collision name="ballast_tank_ul_collision">
+      <origin xyz="0.000000 0.087000 0.036000" rpy="0.000000 1.570796 0.000000" />
+      <geometry>
+        <cylinder radius="0.025000" length="0.225000" />
+      </geometry>
+    </collision>
+    <collision name="ballast_tank_ur_collision">
+      <origin xyz="0.000000 -0.087000 0.036000" rpy="0.000000 1.570796 0.000000" />
+      <geometry>
+        <cylinder radius="0.025000" length="0.225000" />
+      </geometry>
+    </collision>
+    <collision name="ballast_tank_ll_collision">
+      <origin xyz="0.000000 0.091000 -0.036000" rpy="0.000000 1.570796 0.000000" />
+      <geometry>
+        <cylinder radius="0.025000" length="0.225000" />
+      </geometry>
+    </collision>
+    <collision name="ballast_tank_lr_collision">
+      <origin xyz="0.000000 -0.091000 -0.036000" rpy="0.000000 1.570796 0.000000" />
+      <geometry>
+        <cylinder radius="0.025000" length="0.225000" />
+      </geometry>
+    </collision>
+    <collision name="foam_fl_collision">
+      <origin xyz="0.073500 0.145000 0.049000" rpy="0.000000 0.000000 0.000000" />
+      <geometry>
+        <box size="0.057000 0.054000 0.058000" />
+      </geometry>
+    </collision>
+    <collision name="foam_fr_collision">
+      <origin xyz="0.073500 -0.145000 0.049000" rpy="0.000000 0.000000 0.000000" />
+      <geometry>
+        <box size="0.057000 0.054000 0.058000" />
+      </geometry>
+    </collision>
+    <collision name="foam_rl_collision">
+      <origin xyz="-0.073500 0.145000 0.049000" rpy="0.000000 0.000000 0.000000" />
+      <geometry>
+        <box size="0.057000 0.054000 0.058000" />
+      </geometry>
+    </collision>
+    <collision name="foam_rr_collision">
+      <origin xyz="-0.073500 -0.145000 0.049000" rpy="0.000000 0.000000 0.000000" />
+      <geometry>
+        <box size="0.057000 0.054000 0.058000" />
+      </geometry>
+    </collision>
+    <collision name="pump_housing_l_in_collision">
+      <origin xyz="-0.020000 0.142000 0.053000" rpy="0.000000 0.000000 0.000000" />
+      <geometry>
+        <cylinder radius="0.017000" length="0.062000" />
+      </geometry>
+    </collision>
+    <collision name="pump_housing_l_out_collision">
+      <origin xyz="0.020000 0.142000 0.053000" rpy="0.000000 0.000000 0.000000" />
+      <geometry>
+        <cylinder radius="0.017000" length="0.062000" />
+      </geometry>
+    </collision>
+    <collision name="pump_housing_r_in_collision">
+      <origin xyz="-0.020000 -0.142000 0.053000" rpy="0.000000 0.000000 0.000000" />
+      <geometry>
+        <cylinder radius="0.017000" length="0.062000" />
+      </geometry>
+    </collision>
+    <collision name="pump_housing_r_out_collision">
+      <origin xyz="0.020000 -0.142000 0.053000" rpy="0.000000 0.000000 0.000000" />
+      <geometry>
+        <cylinder radius="0.017000" length="0.062000" />
+      </geometry>
+    </collision>
+    <collision name="pump_housing_bl_in_collision">
+      <origin xyz="-0.134500 0.100000 -0.023000" rpy="0.000000 0.000000 0.000000" />
+      <geometry>
+        <cylinder radius="0.017000" length="0.062000" />
+      </geometry>
+    </collision>
+    <collision name="pump_housing_bl_out_collision">
+      <origin xyz="-0.161500 0.070000 -0.023000" rpy="0.000000 0.000000 0.000000" />
+      <geometry>
+        <cylinder radius="0.017000" length="0.062000" />
+      </geometry>
+    </collision>
+    <collision name="pump_housing_br_in_collision">
+      <origin xyz="-0.134500 -0.100000 -0.023000" rpy="0.000000 0.000000 0.000000" />
+      <geometry>
+        <cylinder radius="0.017000" length="0.062000" />
+      </geometry>
+    </collision>
+    <collision name="pump_housing_br_out_collision">
+      <origin xyz="-0.161500 -0.070000 -0.023000" rpy="0.000000 0.000000 0.000000" />
+      <geometry>
+        <cylinder radius="0.017000" length="0.062000" />
+      </geometry>
+    </collision>
+    <collision name="frame_rail_tl_collision">
+      <origin xyz="0.000000 0.190000 0.090000" rpy="0.000000 0.000000 0.000000" />
+      <geometry>
+        <box size="0.230000 0.020000 0.020000" />
+      </geometry>
+    </collision>
+    <collision name="frame_rail_tr_collision">
+      <origin xyz="0.000000 -0.190000 0.090000" rpy="0.000000 0.000000 0.000000" />
+      <geometry>
+        <box size="0.230000 0.020000 0.020000" />
+      </geometry>
+    </collision>
+    <collision name="frame_rail_bl_collision">
+      <origin xyz="0.000000 0.190000 -0.090000" rpy="0.000000 0.000000 0.000000" />
+      <geometry>
+        <box size="0.230000 0.020000 0.020000" />
+      </geometry>
+    </collision>
+    <collision name="frame_rail_br_collision">
+      <origin xyz="0.000000 -0.190000 -0.090000" rpy="0.000000 0.000000 0.000000" />
+      <geometry>
+        <box size="0.230000 0.020000 0.020000" />
+      </geometry>
+    </collision>
+    <collision name="frame_cross_tf_collision">
+      <origin xyz="0.085000 0.000000 0.090000" rpy="0.000000 0.000000 0.000000" />
+      <geometry>
+        <box size="0.020000 0.360000 0.020000" />
+      </geometry>
+    </collision>
+    <collision name="frame_cross_tr_collision">
+      <origin xyz="-0.085000 0.000000 0.090000" rpy="0.000000 0.000000 0.000000" />
+      <geometry>
+        <box size="0.020000 0.360000 0.020000" />
+      </geometry>
+    </collision>
+    <collision name="frame_cross_bf_collision">
+      <origin xyz="0.085000 0.000000 -0.090000" rpy="0.000000 0.000000 0.000000" />
+      <geometry>
+        <box size="0.020000 0.360000 0.020000" />
+      </geometry>
+    </collision>
+    <collision name="frame_cross_br_collision">
+      <origin xyz="-0.085000 0.000000 -0.090000" rpy="0.000000 0.000000 0.000000" />
+      <geometry>
+        <box size="0.020000 0.360000 0.020000" />
+      </geometry>
+    </collision>
+    <collision name="frame_end_tf_collision">
+      <origin xyz="0.190000 0.000000 0.090000" rpy="0.000000 0.000000 0.000000" />
+      <geometry>
+        <box size="0.020000 0.190000 0.020000" />
+      </geometry>
+    </collision>
+    <collision name="frame_end_tr_collision">
+      <origin xyz="-0.190000 0.000000 0.090000" rpy="0.000000 0.000000 0.000000" />
+      <geometry>
+        <box size="0.020000 0.190000 0.020000" />
+      </geometry>
+    </collision>
+    <collision name="frame_end_bf_collision">
+      <origin xyz="0.190000 0.000000 -0.090000" rpy="0.000000 0.000000 0.000000" />
+      <geometry>
+        <box size="0.020000 0.190000 0.020000" />
+      </geometry>
+    </collision>
+    <collision name="frame_end_br_collision">
+      <origin xyz="-0.190000 0.000000 -0.090000" rpy="0.000000 0.000000 0.000000" />
+      <geometry>
+        <box size="0.020000 0.190000 0.020000" />
+      </geometry>
+    </collision>
+    <collision name="frame_vpost_0_collision">
+      <origin xyz="0.190000 0.085000 0.000000" rpy="0.000000 0.000000 0.000000" />
+      <geometry>
+        <box size="0.020000 0.020000 0.160000" />
+      </geometry>
+    </collision>
+    <collision name="frame_vpost_1_collision">
+      <origin xyz="0.190000 -0.085000 0.000000" rpy="0.000000 0.000000 0.000000" />
+      <geometry>
+        <box size="0.020000 0.020000 0.160000" />
+      </geometry>
+    </collision>
+    <collision name="frame_vpost_2_collision">
+      <origin xyz="-0.190000 0.105000 0.000000" rpy="0.000000 0.000000 0.000000" />
+      <geometry>
+        <box size="0.020000 0.020000 0.160000" />
+      </geometry>
+    </collision>
+    <collision name="frame_vpost_3_collision">
+      <origin xyz="-0.190000 -0.105000 0.000000" rpy="0.000000 0.000000 0.000000" />
+      <geometry>
+        <box size="0.020000 0.020000 0.160000" />
+      </geometry>
+    </collision>
+    <collision name="frame_vpost_4_collision">
+      <origin xyz="0.115000 0.190000 0.000000" rpy="0.000000 0.000000 0.000000" />
+      <geometry>
+        <box size="0.020000 0.020000 0.160000" />
+      </geometry>
+    </collision>
+    <collision name="frame_vpost_5_collision">
+      <origin xyz="0.115000 -0.190000 0.000000" rpy="0.000000 0.000000 0.000000" />
+      <geometry>
+        <box size="0.020000 0.020000 0.160000" />
+      </geometry>
+    </collision>
+    <collision name="frame_vpost_6_collision">
+      <origin xyz="-0.115000 0.190000 0.000000" rpy="0.000000 0.000000 0.000000" />
+      <geometry>
+        <box size="0.020000 0.020000 0.160000" />
+      </geometry>
+    </collision>
+    <collision name="frame_vpost_7_collision">
+      <origin xyz="-0.115000 -0.190000 0.000000" rpy="0.000000 0.000000 0.000000" />
+      <geometry>
+        <box size="0.020000 0.020000 0.160000" />
+      </geometry>
+    </collision>
+    <collision name="claw_mount_plate_collision">
+      <origin xyz="0.187500 0.000000 -0.102500" rpy="0.000000 0.000000 0.000000" />
+      <geometry>
+        <box size="0.025000 0.064000 0.005000" />
+      </geometry>
+    </collision>
+    <collision name="claw_servo_collision">
+      <origin xyz="0.181500 0.000000 -0.119000" rpy="0.000000 0.000000 0.000000" />
+      <geometry>
+        <box size="0.047000 0.044000 0.028000" />
+      </geometry>
+    </collision>
+    <collision name="claw_clevis_top_collision">
+      <origin xyz="0.214500 0.000000 -0.111000" rpy="0.000000 0.000000 0.000000" />
+      <geometry>
+        <box size="0.019000 0.056000 0.004000" />
+      </geometry>
+    </collision>
+    <collision name="claw_clevis_bot_collision">
+      <origin xyz="0.214500 0.000000 -0.127000" rpy="0.000000 0.000000 0.000000" />
+      <geometry>
+        <box size="0.019000 0.056000 0.004000" />
+      </geometry>
+    </collision>
+  </link>
+  <link name="thruster_fl_body_link">
+    <inertial>
+      <origin xyz="-0.001600 0.000000 -0.003500" rpy="0 0 0" />
+      <mass value="0.250000" />
+      <inertia ixx="0.00023000" ixy="0.00000000" ixz="0.00000900" iyy="0.00020200" iyz="0.00000000" izz="0.00017200" />
+    </inertial>
+    <visual name="thruster_fl_body_visual">
+      <origin xyz="0.000000 0.000000 0.000000" rpy="0.000000 0.000000 0.000000" />
+      <geometry>
+        <mesh filename="sub_unit_0_2_meshes/thruster_fl_body.stl" scale="1 1 1" />
+      </geometry>
+      <material name="thruster_lime" />
+    </visual>
+    <collision name="thruster_fl_shroud_collision">
+      <origin xyz="0.000000 0.000000 0.000000" rpy="0.000000 1.570796 0.000000" />
+      <geometry>
+        <cylinder radius="0.035000" length="0.062000" />
+      </geometry>
+    </collision>
+  </link>
+  <joint name="thruster_fl_body_joint" type="fixed">
+    <parent link="base_link" />
+    <child link="thruster_fl_body_link" />
+    <origin xyz="0.162000 0.162000 -0.032000" rpy="0.000000 0.000000 2.932153" />
+  </joint>
+  <gazebo reference="thruster_fl_body_joint">
+    <preserveFixedJoint>true</preserveFixedJoint>
+  </gazebo>
+  <link name="thruster_fl_prop_link">
+    <inertial>
+      <origin xyz="0.007730 0.000000 0.000000" rpy="0 0 0" />
+      <mass value="0.025000" />
+      <inertia ixx="0.00000332" ixy="0.00000000" ixz="0.00000000" iyy="0.00000246" iyz="0.00000000" izz="0.00000246" />
+    </inertial>
+    <visual name="thruster_fl_prop_visual">
+      <origin xyz="0.000000 0.000000 0.000000" rpy="0.000000 0.000000 0.000000" />
+      <geometry>
+        <mesh filename="sub_unit_0_2_meshes/thruster_prop.stl" scale="1 1 1" />
+      </geometry>
+      <material name="prop_red" />
+    </visual>
+    <collision name="thruster_fl_prop_collision">
+      <origin xyz="0.012000 0.000000 0.000000" rpy="0.000000 1.570796 0.000000" />
+      <geometry>
+        <cylinder radius="0.027800" length="0.029000" />
+      </geometry>
+    </collision>
+  </link>
+  <joint name="thruster_fl_prop_joint" type="continuous">
+    <parent link="thruster_fl_body_link" />
+    <child link="thruster_fl_prop_link" />
+    <origin xyz="0 0 0" rpy="0 0 0" />
+    <axis xyz="1 0 0" />
+    <limit effort="10.0" velocity="300.0" />
+  </joint>
+  <transmission name="thruster_fl_prop_joint_trans">
+    <type>transmission_interface/SimpleTransmission</type>
+    <joint name="thruster_fl_prop_joint">
+      <hardwareInterface>hardware_interface/VelocityJointInterface</hardwareInterface>
+    </joint>
+    <actuator name="thruster_fl_prop_joint_motor">
+      <mechanicalReduction>1</mechanicalReduction>
+    </actuator>
+  </transmission>
+  <gazebo>
+    <plugin filename="gz-sim-thruster-system" name="gz::sim::systems::Thruster">
+      <namespace>sub_unit_0_2</namespace>
+      <joint_name>thruster_fl_prop_joint</joint_name>
+      <use_angvel_cmd>0</use_angvel_cmd>
+      <thrust_coefficient>0.004422</thrust_coefficient>
+      <fluid_density>1000</fluid_density>
+      <propeller_diameter>0.0556</propeller_diameter>
+      <velocity_control>true</velocity_control>
+    </plugin>
+  </gazebo>
+  <link name="thruster_fr_body_link">
+    <inertial>
+      <origin xyz="-0.001600 0.000000 -0.003500" rpy="0 0 0" />
+      <mass value="0.250000" />
+      <inertia ixx="0.00023000" ixy="0.00000000" ixz="0.00000900" iyy="0.00020200" iyz="0.00000000" izz="0.00017200" />
+    </inertial>
+    <visual name="thruster_fr_body_visual">
+      <origin xyz="0.000000 0.000000 0.000000" rpy="0.000000 0.000000 0.000000" />
+      <geometry>
+        <mesh filename="sub_unit_0_2_meshes/thruster_fr_body.stl" scale="1 1 1" />
+      </geometry>
+      <material name="thruster_lime" />
+    </visual>
+    <collision name="thruster_fr_shroud_collision">
+      <origin xyz="0.000000 0.000000 0.000000" rpy="0.000000 1.570796 0.000000" />
+      <geometry>
+        <cylinder radius="0.035000" length="0.062000" />
+      </geometry>
+    </collision>
+  </link>
+  <joint name="thruster_fr_body_joint" type="fixed">
+    <parent link="base_link" />
+    <child link="thruster_fr_body_link" />
+    <origin xyz="0.162000 -0.162000 -0.032000" rpy="0.000000 0.000000 -2.932153" />
+  </joint>
+  <gazebo reference="thruster_fr_body_joint">
+    <preserveFixedJoint>true</preserveFixedJoint>
+  </gazebo>
+  <link name="thruster_fr_prop_link">
+    <inertial>
+      <origin xyz="0.007730 0.000000 0.000000" rpy="0 0 0" />
+      <mass value="0.025000" />
+      <inertia ixx="0.00000332" ixy="0.00000000" ixz="0.00000000" iyy="0.00000246" iyz="0.00000000" izz="0.00000246" />
+    </inertial>
+    <visual name="thruster_fr_prop_visual">
+      <origin xyz="0.000000 0.000000 0.000000" rpy="0.000000 0.000000 0.000000" />
+      <geometry>
+        <mesh filename="sub_unit_0_2_meshes/thruster_prop.stl" scale="1 1 1" />
+      </geometry>
+      <material name="prop_red" />
+    </visual>
+    <collision name="thruster_fr_prop_collision">
+      <origin xyz="0.012000 0.000000 0.000000" rpy="0.000000 1.570796 0.000000" />
+      <geometry>
+        <cylinder radius="0.027800" length="0.029000" />
+      </geometry>
+    </collision>
+  </link>
+  <joint name="thruster_fr_prop_joint" type="continuous">
+    <parent link="thruster_fr_body_link" />
+    <child link="thruster_fr_prop_link" />
+    <origin xyz="0 0 0" rpy="0 0 0" />
+    <axis xyz="1 0 0" />
+    <limit effort="10.0" velocity="300.0" />
+  </joint>
+  <transmission name="thruster_fr_prop_joint_trans">
+    <type>transmission_interface/SimpleTransmission</type>
+    <joint name="thruster_fr_prop_joint">
+      <hardwareInterface>hardware_interface/VelocityJointInterface</hardwareInterface>
+    </joint>
+    <actuator name="thruster_fr_prop_joint_motor">
+      <mechanicalReduction>1</mechanicalReduction>
+    </actuator>
+  </transmission>
+  <gazebo>
+    <plugin filename="gz-sim-thruster-system" name="gz::sim::systems::Thruster">
+      <namespace>sub_unit_0_2</namespace>
+      <joint_name>thruster_fr_prop_joint</joint_name>
+      <use_angvel_cmd>0</use_angvel_cmd>
+      <thrust_coefficient>0.004422</thrust_coefficient>
+      <fluid_density>1000</fluid_density>
+      <propeller_diameter>0.0556</propeller_diameter>
+      <velocity_control>true</velocity_control>
+    </plugin>
+  </gazebo>
+  <link name="thruster_rl_body_link">
+    <inertial>
+      <origin xyz="-0.001600 0.000000 -0.003500" rpy="0 0 0" />
+      <mass value="0.250000" />
+      <inertia ixx="0.00023000" ixy="0.00000000" ixz="0.00000900" iyy="0.00020200" iyz="0.00000000" izz="0.00017200" />
+    </inertial>
+    <visual name="thruster_rl_body_visual">
+      <origin xyz="0.000000 0.000000 0.000000" rpy="0.000000 0.000000 0.000000" />
+      <geometry>
+        <mesh filename="sub_unit_0_2_meshes/thruster_rl_body.stl" scale="1 1 1" />
+      </geometry>
+      <material name="thruster_lime" />
+    </visual>
+    <collision name="thruster_rl_shroud_collision">
+      <origin xyz="0.000000 0.000000 0.000000" rpy="0.000000 1.570796 0.000000" />
+      <geometry>
+        <cylinder radius="0.035000" length="0.062000" />
+      </geometry>
+    </collision>
+  </link>
+  <joint name="thruster_rl_body_joint" type="fixed">
+    <parent link="base_link" />
+    <child link="thruster_rl_body_link" />
+    <origin xyz="-0.162000 0.164000 -0.032000" rpy="0.000000 0.000000 -2.356194" />
+  </joint>
+  <gazebo reference="thruster_rl_body_joint">
+    <preserveFixedJoint>true</preserveFixedJoint>
+  </gazebo>
+  <link name="thruster_rl_prop_link">
+    <inertial>
+      <origin xyz="0.007730 0.000000 0.000000" rpy="0 0 0" />
+      <mass value="0.025000" />
+      <inertia ixx="0.00000332" ixy="0.00000000" ixz="0.00000000" iyy="0.00000246" iyz="0.00000000" izz="0.00000246" />
+    </inertial>
+    <visual name="thruster_rl_prop_visual">
+      <origin xyz="0.000000 0.000000 0.000000" rpy="0.000000 0.000000 0.000000" />
+      <geometry>
+        <mesh filename="sub_unit_0_2_meshes/thruster_prop.stl" scale="1 1 1" />
+      </geometry>
+      <material name="prop_red" />
+    </visual>
+    <collision name="thruster_rl_prop_collision">
+      <origin xyz="0.012000 0.000000 0.000000" rpy="0.000000 1.570796 0.000000" />
+      <geometry>
+        <cylinder radius="0.027800" length="0.029000" />
+      </geometry>
+    </collision>
+  </link>
+  <joint name="thruster_rl_prop_joint" type="continuous">
+    <parent link="thruster_rl_body_link" />
+    <child link="thruster_rl_prop_link" />
+    <origin xyz="0 0 0" rpy="0 0 0" />
+    <axis xyz="1 0 0" />
+    <limit effort="10.0" velocity="300.0" />
+  </joint>
+  <transmission name="thruster_rl_prop_joint_trans">
+    <type>transmission_interface/SimpleTransmission</type>
+    <joint name="thruster_rl_prop_joint">
+      <hardwareInterface>hardware_interface/VelocityJointInterface</hardwareInterface>
+    </joint>
+    <actuator name="thruster_rl_prop_joint_motor">
+      <mechanicalReduction>1</mechanicalReduction>
+    </actuator>
+  </transmission>
+  <gazebo>
+    <plugin filename="gz-sim-thruster-system" name="gz::sim::systems::Thruster">
+      <namespace>sub_unit_0_2</namespace>
+      <joint_name>thruster_rl_prop_joint</joint_name>
+      <use_angvel_cmd>0</use_angvel_cmd>
+      <thrust_coefficient>0.004422</thrust_coefficient>
+      <fluid_density>1000</fluid_density>
+      <propeller_diameter>0.0556</propeller_diameter>
+      <velocity_control>true</velocity_control>
+    </plugin>
+  </gazebo>
+  <link name="thruster_rr_body_link">
+    <inertial>
+      <origin xyz="-0.001600 0.000000 -0.003500" rpy="0 0 0" />
+      <mass value="0.250000" />
+      <inertia ixx="0.00023000" ixy="0.00000000" ixz="0.00000900" iyy="0.00020200" iyz="0.00000000" izz="0.00017200" />
+    </inertial>
+    <visual name="thruster_rr_body_visual">
+      <origin xyz="0.000000 0.000000 0.000000" rpy="0.000000 0.000000 0.000000" />
+      <geometry>
+        <mesh filename="sub_unit_0_2_meshes/thruster_rr_body.stl" scale="1 1 1" />
+      </geometry>
+      <material name="thruster_lime" />
+    </visual>
+    <collision name="thruster_rr_shroud_collision">
+      <origin xyz="0.000000 0.000000 0.000000" rpy="0.000000 1.570796 0.000000" />
+      <geometry>
+        <cylinder radius="0.035000" length="0.062000" />
+      </geometry>
+    </collision>
+  </link>
+  <joint name="thruster_rr_body_joint" type="fixed">
+    <parent link="base_link" />
+    <child link="thruster_rr_body_link" />
+    <origin xyz="-0.162000 -0.164000 -0.032000" rpy="0.000000 0.000000 2.356194" />
+  </joint>
+  <gazebo reference="thruster_rr_body_joint">
+    <preserveFixedJoint>true</preserveFixedJoint>
+  </gazebo>
+  <link name="thruster_rr_prop_link">
+    <inertial>
+      <origin xyz="0.007730 0.000000 0.000000" rpy="0 0 0" />
+      <mass value="0.025000" />
+      <inertia ixx="0.00000332" ixy="0.00000000" ixz="0.00000000" iyy="0.00000246" iyz="0.00000000" izz="0.00000246" />
+    </inertial>
+    <visual name="thruster_rr_prop_visual">
+      <origin xyz="0.000000 0.000000 0.000000" rpy="0.000000 0.000000 0.000000" />
+      <geometry>
+        <mesh filename="sub_unit_0_2_meshes/thruster_prop.stl" scale="1 1 1" />
+      </geometry>
+      <material name="prop_red" />
+    </visual>
+    <collision name="thruster_rr_prop_collision">
+      <origin xyz="0.012000 0.000000 0.000000" rpy="0.000000 1.570796 0.000000" />
+      <geometry>
+        <cylinder radius="0.027800" length="0.029000" />
+      </geometry>
+    </collision>
+  </link>
+  <joint name="thruster_rr_prop_joint" type="continuous">
+    <parent link="thruster_rr_body_link" />
+    <child link="thruster_rr_prop_link" />
+    <origin xyz="0 0 0" rpy="0 0 0" />
+    <axis xyz="1 0 0" />
+    <limit effort="10.0" velocity="300.0" />
+  </joint>
+  <transmission name="thruster_rr_prop_joint_trans">
+    <type>transmission_interface/SimpleTransmission</type>
+    <joint name="thruster_rr_prop_joint">
+      <hardwareInterface>hardware_interface/VelocityJointInterface</hardwareInterface>
+    </joint>
+    <actuator name="thruster_rr_prop_joint_motor">
+      <mechanicalReduction>1</mechanicalReduction>
+    </actuator>
+  </transmission>
+  <gazebo>
+    <plugin filename="gz-sim-thruster-system" name="gz::sim::systems::Thruster">
+      <namespace>sub_unit_0_2</namespace>
+      <joint_name>thruster_rr_prop_joint</joint_name>
+      <use_angvel_cmd>0</use_angvel_cmd>
+      <thrust_coefficient>0.004422</thrust_coefficient>
+      <fluid_density>1000</fluid_density>
+      <propeller_diameter>0.0556</propeller_diameter>
+      <velocity_control>true</velocity_control>
+    </plugin>
+  </gazebo>
+  <link name="pump_left_in_impeller_link">
+    <inertial>
+      <origin xyz="0.000000 0.000000 0.000000" rpy="0 0 0" />
+      <mass value="0.004000" />
+      <inertia ixx="0.00000010" ixy="0.00000000" ixz="0.00000000" iyy="0.00000010" iyz="0.00000000" izz="0.00000015" />
+    </inertial>
+    <visual name="pump_left_in_impeller_visual">
+      <origin xyz="0.000000 0.000000 0.000000" rpy="0.000000 0.000000 0.000000" />
+      <geometry>
+        <mesh filename="sub_unit_0_2_meshes/pump_impeller.stl" scale="1 1 1" />
+      </geometry>
+      <material name="prop_red" />
+    </visual>
+    <collision name="pump_left_in_impeller_collision">
+      <origin xyz="0.000000 0.000000 0.000000" rpy="0.000000 0.000000 0.000000" />
+      <geometry>
+        <cylinder radius="0.013000" length="0.010000" />
+      </geometry>
+    </collision>
+  </link>
+  <joint name="pump_left_in_impeller_joint" type="continuous">
+    <parent link="base_link" />
+    <child link="pump_left_in_impeller_link" />
+    <origin xyz="-0.020000 0.142000 0.031500" rpy="0 0 0" />
+    <axis xyz="0 0 1" />
+    <limit effort="2.0" velocity="400.0" />
+  </joint>
+  <transmission name="pump_left_in_impeller_joint_trans">
+    <type>transmission_interface/SimpleTransmission</type>
+    <joint name="pump_left_in_impeller_joint">
+      <hardwareInterface>hardware_interface/VelocityJointInterface</hardwareInterface>
+    </joint>
+    <actuator name="pump_left_in_impeller_joint_motor">
+      <mechanicalReduction>1</mechanicalReduction>
+    </actuator>
+  </transmission>
+  <gazebo>
+    <plugin filename="gz-sim-joint-controller-system" name="gz::sim::systems::JointController">
+      <joint_name>pump_left_in_impeller_joint</joint_name>
+      <initial_velocity>0.0</initial_velocity>
+    </plugin>
+  </gazebo>
+  <link name="pump_left_out_impeller_link">
+    <inertial>
+      <origin xyz="0.000000 0.000000 0.000000" rpy="0 0 0" />
+      <mass value="0.004000" />
+      <inertia ixx="0.00000010" ixy="0.00000000" ixz="0.00000000" iyy="0.00000010" iyz="0.00000000" izz="0.00000015" />
+    </inertial>
+    <visual name="pump_left_out_impeller_visual">
+      <origin xyz="0.000000 0.000000 0.000000" rpy="0.000000 0.000000 0.000000" />
+      <geometry>
+        <mesh filename="sub_unit_0_2_meshes/pump_impeller.stl" scale="1 1 1" />
+      </geometry>
+      <material name="prop_red" />
+    </visual>
+    <collision name="pump_left_out_impeller_collision">
+      <origin xyz="0.000000 0.000000 0.000000" rpy="0.000000 0.000000 0.000000" />
+      <geometry>
+        <cylinder radius="0.013000" length="0.010000" />
+      </geometry>
+    </collision>
+  </link>
+  <joint name="pump_left_out_impeller_joint" type="continuous">
+    <parent link="base_link" />
+    <child link="pump_left_out_impeller_link" />
+    <origin xyz="0.020000 0.142000 0.031500" rpy="0 0 0" />
+    <axis xyz="0 0 1" />
+    <limit effort="2.0" velocity="400.0" />
+  </joint>
+  <transmission name="pump_left_out_impeller_joint_trans">
+    <type>transmission_interface/SimpleTransmission</type>
+    <joint name="pump_left_out_impeller_joint">
+      <hardwareInterface>hardware_interface/VelocityJointInterface</hardwareInterface>
+    </joint>
+    <actuator name="pump_left_out_impeller_joint_motor">
+      <mechanicalReduction>1</mechanicalReduction>
+    </actuator>
+  </transmission>
+  <gazebo>
+    <plugin filename="gz-sim-joint-controller-system" name="gz::sim::systems::JointController">
+      <joint_name>pump_left_out_impeller_joint</joint_name>
+      <initial_velocity>0.0</initial_velocity>
+    </plugin>
+  </gazebo>
+  <link name="pump_right_in_impeller_link">
+    <inertial>
+      <origin xyz="0.000000 0.000000 0.000000" rpy="0 0 0" />
+      <mass value="0.004000" />
+      <inertia ixx="0.00000010" ixy="0.00000000" ixz="0.00000000" iyy="0.00000010" iyz="0.00000000" izz="0.00000015" />
+    </inertial>
+    <visual name="pump_right_in_impeller_visual">
+      <origin xyz="0.000000 0.000000 0.000000" rpy="0.000000 0.000000 0.000000" />
+      <geometry>
+        <mesh filename="sub_unit_0_2_meshes/pump_impeller.stl" scale="1 1 1" />
+      </geometry>
+      <material name="prop_red" />
+    </visual>
+    <collision name="pump_right_in_impeller_collision">
+      <origin xyz="0.000000 0.000000 0.000000" rpy="0.000000 0.000000 0.000000" />
+      <geometry>
+        <cylinder radius="0.013000" length="0.010000" />
+      </geometry>
+    </collision>
+  </link>
+  <joint name="pump_right_in_impeller_joint" type="continuous">
+    <parent link="base_link" />
+    <child link="pump_right_in_impeller_link" />
+    <origin xyz="-0.020000 -0.142000 0.031500" rpy="0 0 0" />
+    <axis xyz="0 0 1" />
+    <limit effort="2.0" velocity="400.0" />
+  </joint>
+  <transmission name="pump_right_in_impeller_joint_trans">
+    <type>transmission_interface/SimpleTransmission</type>
+    <joint name="pump_right_in_impeller_joint">
+      <hardwareInterface>hardware_interface/VelocityJointInterface</hardwareInterface>
+    </joint>
+    <actuator name="pump_right_in_impeller_joint_motor">
+      <mechanicalReduction>1</mechanicalReduction>
+    </actuator>
+  </transmission>
+  <gazebo>
+    <plugin filename="gz-sim-joint-controller-system" name="gz::sim::systems::JointController">
+      <joint_name>pump_right_in_impeller_joint</joint_name>
+      <initial_velocity>0.0</initial_velocity>
+    </plugin>
+  </gazebo>
+  <link name="pump_right_out_impeller_link">
+    <inertial>
+      <origin xyz="0.000000 0.000000 0.000000" rpy="0 0 0" />
+      <mass value="0.004000" />
+      <inertia ixx="0.00000010" ixy="0.00000000" ixz="0.00000000" iyy="0.00000010" iyz="0.00000000" izz="0.00000015" />
+    </inertial>
+    <visual name="pump_right_out_impeller_visual">
+      <origin xyz="0.000000 0.000000 0.000000" rpy="0.000000 0.000000 0.000000" />
+      <geometry>
+        <mesh filename="sub_unit_0_2_meshes/pump_impeller.stl" scale="1 1 1" />
+      </geometry>
+      <material name="prop_red" />
+    </visual>
+    <collision name="pump_right_out_impeller_collision">
+      <origin xyz="0.000000 0.000000 0.000000" rpy="0.000000 0.000000 0.000000" />
+      <geometry>
+        <cylinder radius="0.013000" length="0.010000" />
+      </geometry>
+    </collision>
+  </link>
+  <joint name="pump_right_out_impeller_joint" type="continuous">
+    <parent link="base_link" />
+    <child link="pump_right_out_impeller_link" />
+    <origin xyz="0.020000 -0.142000 0.031500" rpy="0 0 0" />
+    <axis xyz="0 0 1" />
+    <limit effort="2.0" velocity="400.0" />
+  </joint>
+  <transmission name="pump_right_out_impeller_joint_trans">
+    <type>transmission_interface/SimpleTransmission</type>
+    <joint name="pump_right_out_impeller_joint">
+      <hardwareInterface>hardware_interface/VelocityJointInterface</hardwareInterface>
+    </joint>
+    <actuator name="pump_right_out_impeller_joint_motor">
+      <mechanicalReduction>1</mechanicalReduction>
+    </actuator>
+  </transmission>
+  <gazebo>
+    <plugin filename="gz-sim-joint-controller-system" name="gz::sim::systems::JointController">
+      <joint_name>pump_right_out_impeller_joint</joint_name>
+      <initial_velocity>0.0</initial_velocity>
+    </plugin>
+  </gazebo>
+  <link name="pump_back_left_in_impeller_link">
+    <inertial>
+      <origin xyz="0.000000 0.000000 0.000000" rpy="0 0 0" />
+      <mass value="0.004000" />
+      <inertia ixx="0.00000010" ixy="0.00000000" ixz="0.00000000" iyy="0.00000010" iyz="0.00000000" izz="0.00000015" />
+    </inertial>
+    <visual name="pump_back_left_in_impeller_visual">
+      <origin xyz="0.000000 0.000000 0.000000" rpy="0.000000 0.000000 0.000000" />
+      <geometry>
+        <mesh filename="sub_unit_0_2_meshes/pump_impeller.stl" scale="1 1 1" />
+      </geometry>
+      <material name="prop_red" />
+    </visual>
+    <collision name="pump_back_left_in_impeller_collision">
+      <origin xyz="0.000000 0.000000 0.000000" rpy="0.000000 0.000000 0.000000" />
+      <geometry>
+        <cylinder radius="0.013000" length="0.010000" />
+      </geometry>
+    </collision>
+  </link>
+  <joint name="pump_back_left_in_impeller_joint" type="continuous">
+    <parent link="base_link" />
+    <child link="pump_back_left_in_impeller_link" />
+    <origin xyz="-0.134500 0.100000 -0.044500" rpy="0 0 0" />
+    <axis xyz="0 0 1" />
+    <limit effort="2.0" velocity="400.0" />
+  </joint>
+  <transmission name="pump_back_left_in_impeller_joint_trans">
+    <type>transmission_interface/SimpleTransmission</type>
+    <joint name="pump_back_left_in_impeller_joint">
+      <hardwareInterface>hardware_interface/VelocityJointInterface</hardwareInterface>
+    </joint>
+    <actuator name="pump_back_left_in_impeller_joint_motor">
+      <mechanicalReduction>1</mechanicalReduction>
+    </actuator>
+  </transmission>
+  <gazebo>
+    <plugin filename="gz-sim-joint-controller-system" name="gz::sim::systems::JointController">
+      <joint_name>pump_back_left_in_impeller_joint</joint_name>
+      <initial_velocity>0.0</initial_velocity>
+    </plugin>
+  </gazebo>
+  <link name="pump_back_left_out_impeller_link">
+    <inertial>
+      <origin xyz="0.000000 0.000000 0.000000" rpy="0 0 0" />
+      <mass value="0.004000" />
+      <inertia ixx="0.00000010" ixy="0.00000000" ixz="0.00000000" iyy="0.00000010" iyz="0.00000000" izz="0.00000015" />
+    </inertial>
+    <visual name="pump_back_left_out_impeller_visual">
+      <origin xyz="0.000000 0.000000 0.000000" rpy="0.000000 0.000000 0.000000" />
+      <geometry>
+        <mesh filename="sub_unit_0_2_meshes/pump_impeller.stl" scale="1 1 1" />
+      </geometry>
+      <material name="prop_red" />
+    </visual>
+    <collision name="pump_back_left_out_impeller_collision">
+      <origin xyz="0.000000 0.000000 0.000000" rpy="0.000000 0.000000 0.000000" />
+      <geometry>
+        <cylinder radius="0.013000" length="0.010000" />
+      </geometry>
+    </collision>
+  </link>
+  <joint name="pump_back_left_out_impeller_joint" type="continuous">
+    <parent link="base_link" />
+    <child link="pump_back_left_out_impeller_link" />
+    <origin xyz="-0.161500 0.070000 -0.044500" rpy="0 0 0" />
+    <axis xyz="0 0 1" />
+    <limit effort="2.0" velocity="400.0" />
+  </joint>
+  <transmission name="pump_back_left_out_impeller_joint_trans">
+    <type>transmission_interface/SimpleTransmission</type>
+    <joint name="pump_back_left_out_impeller_joint">
+      <hardwareInterface>hardware_interface/VelocityJointInterface</hardwareInterface>
+    </joint>
+    <actuator name="pump_back_left_out_impeller_joint_motor">
+      <mechanicalReduction>1</mechanicalReduction>
+    </actuator>
+  </transmission>
+  <gazebo>
+    <plugin filename="gz-sim-joint-controller-system" name="gz::sim::systems::JointController">
+      <joint_name>pump_back_left_out_impeller_joint</joint_name>
+      <initial_velocity>0.0</initial_velocity>
+    </plugin>
+  </gazebo>
+  <link name="pump_back_right_in_impeller_link">
+    <inertial>
+      <origin xyz="0.000000 0.000000 0.000000" rpy="0 0 0" />
+      <mass value="0.004000" />
+      <inertia ixx="0.00000010" ixy="0.00000000" ixz="0.00000000" iyy="0.00000010" iyz="0.00000000" izz="0.00000015" />
+    </inertial>
+    <visual name="pump_back_right_in_impeller_visual">
+      <origin xyz="0.000000 0.000000 0.000000" rpy="0.000000 0.000000 0.000000" />
+      <geometry>
+        <mesh filename="sub_unit_0_2_meshes/pump_impeller.stl" scale="1 1 1" />
+      </geometry>
+      <material name="prop_red" />
+    </visual>
+    <collision name="pump_back_right_in_impeller_collision">
+      <origin xyz="0.000000 0.000000 0.000000" rpy="0.000000 0.000000 0.000000" />
+      <geometry>
+        <cylinder radius="0.013000" length="0.010000" />
+      </geometry>
+    </collision>
+  </link>
+  <joint name="pump_back_right_in_impeller_joint" type="continuous">
+    <parent link="base_link" />
+    <child link="pump_back_right_in_impeller_link" />
+    <origin xyz="-0.134500 -0.100000 -0.044500" rpy="0 0 0" />
+    <axis xyz="0 0 1" />
+    <limit effort="2.0" velocity="400.0" />
+  </joint>
+  <transmission name="pump_back_right_in_impeller_joint_trans">
+    <type>transmission_interface/SimpleTransmission</type>
+    <joint name="pump_back_right_in_impeller_joint">
+      <hardwareInterface>hardware_interface/VelocityJointInterface</hardwareInterface>
+    </joint>
+    <actuator name="pump_back_right_in_impeller_joint_motor">
+      <mechanicalReduction>1</mechanicalReduction>
+    </actuator>
+  </transmission>
+  <gazebo>
+    <plugin filename="gz-sim-joint-controller-system" name="gz::sim::systems::JointController">
+      <joint_name>pump_back_right_in_impeller_joint</joint_name>
+      <initial_velocity>0.0</initial_velocity>
+    </plugin>
+  </gazebo>
+  <link name="pump_back_right_out_impeller_link">
+    <inertial>
+      <origin xyz="0.000000 0.000000 0.000000" rpy="0 0 0" />
+      <mass value="0.004000" />
+      <inertia ixx="0.00000010" ixy="0.00000000" ixz="0.00000000" iyy="0.00000010" iyz="0.00000000" izz="0.00000015" />
+    </inertial>
+    <visual name="pump_back_right_out_impeller_visual">
+      <origin xyz="0.000000 0.000000 0.000000" rpy="0.000000 0.000000 0.000000" />
+      <geometry>
+        <mesh filename="sub_unit_0_2_meshes/pump_impeller.stl" scale="1 1 1" />
+      </geometry>
+      <material name="prop_red" />
+    </visual>
+    <collision name="pump_back_right_out_impeller_collision">
+      <origin xyz="0.000000 0.000000 0.000000" rpy="0.000000 0.000000 0.000000" />
+      <geometry>
+        <cylinder radius="0.013000" length="0.010000" />
+      </geometry>
+    </collision>
+  </link>
+  <joint name="pump_back_right_out_impeller_joint" type="continuous">
+    <parent link="base_link" />
+    <child link="pump_back_right_out_impeller_link" />
+    <origin xyz="-0.161500 -0.070000 -0.044500" rpy="0 0 0" />
+    <axis xyz="0 0 1" />
+    <limit effort="2.0" velocity="400.0" />
+  </joint>
+  <transmission name="pump_back_right_out_impeller_joint_trans">
+    <type>transmission_interface/SimpleTransmission</type>
+    <joint name="pump_back_right_out_impeller_joint">
+      <hardwareInterface>hardware_interface/VelocityJointInterface</hardwareInterface>
+    </joint>
+    <actuator name="pump_back_right_out_impeller_joint_motor">
+      <mechanicalReduction>1</mechanicalReduction>
+    </actuator>
+  </transmission>
+  <gazebo>
+    <plugin filename="gz-sim-joint-controller-system" name="gz::sim::systems::JointController">
+      <joint_name>pump_back_right_out_impeller_joint</joint_name>
+      <initial_velocity>0.0</initial_velocity>
+    </plugin>
+  </gazebo>
+  <link name="claw_jaw_left_link">
+    <inertial>
+      <origin xyz="0.029667 0.004735 0.000000" rpy="0 0 0" />
+      <mass value="0.030000" />
+      <inertia ixx="0.00000147" ixy="0.00000111" ixz="0.00000000" iyy="0.00001271" iyz="0.00000000" izz="0.00001377" />
+    </inertial>
+    <visual name="claw_jaw_left_visual">
+      <origin xyz="0.000000 0.000000 0.000000" rpy="0.000000 0.000000 0.000000" />
+      <geometry>
+        <mesh filename="sub_unit_0_2_meshes/claw_jaw_left.stl" scale="1 1 1" />
+      </geometry>
+      <material name="claw_orange" />
+    </visual>
+    <collision name="claw_jaw_left_collision">
+      <origin xyz="0.036000 0.002000 0.000000" rpy="0.000000 0.000000 0.000000" />
+      <geometry>
+        <box size="0.054000 0.020000 0.007000" />
+      </geometry>
+    </collision>
+  </link>
+  <joint name="claw_jaw_left_joint" type="revolute">
+    <parent link="base_link" />
+    <child link="claw_jaw_left_link" />
+    <origin xyz="0.215000 0.018000 -0.119000" rpy="0 0 0" />
+    <axis xyz="0 0 1" />
+    <limit lower="-0.1100" upper="0.7500" effort="5.0" velocity="2.5" />
+  </joint>
+  <transmission name="claw_jaw_left_joint_trans">
+    <type>transmission_interface/SimpleTransmission</type>
+    <joint name="claw_jaw_left_joint">
+      <hardwareInterface>hardware_interface/PositionJointInterface</hardwareInterface>
+    </joint>
+    <actuator name="claw_jaw_left_joint_motor">
+      <mechanicalReduction>1</mechanicalReduction>
+    </actuator>
+  </transmission>
+  <gazebo>
+    <plugin filename="gz-sim-joint-position-controller-system" name="gz::sim::systems::JointPositionController">
+      <joint_name>claw_jaw_left_joint</joint_name>
+      <topic>/model/sub_unit_0_2/joint/claw_jaw_left_joint/cmd_pos</topic>
+      <use_velocity_commands>true</use_velocity_commands>
+      <initial_position>0.0</initial_position>
+      <cmd_max>2.5</cmd_max>
+      <cmd_min>-2.5</cmd_min>
+    </plugin>
+  </gazebo>
+  <link name="claw_jaw_right_link">
+    <inertial>
+      <origin xyz="0.029667 -0.004735 0.000000" rpy="0 0 0" />
+      <mass value="0.030000" />
+      <inertia ixx="0.00000147" ixy="-0.00000111" ixz="0.00000000" iyy="0.00001271" iyz="0.00000000" izz="0.00001377" />
+    </inertial>
+    <visual name="claw_jaw_right_visual">
+      <origin xyz="0.000000 0.000000 0.000000" rpy="0.000000 0.000000 0.000000" />
+      <geometry>
+        <mesh filename="sub_unit_0_2_meshes/claw_jaw_right.stl" scale="1 1 1" />
+      </geometry>
+      <material name="claw_orange" />
+    </visual>
+    <collision name="claw_jaw_right_collision">
+      <origin xyz="0.036000 -0.002000 0.000000" rpy="0.000000 0.000000 0.000000" />
+      <geometry>
+        <box size="0.054000 0.020000 0.007000" />
+      </geometry>
+    </collision>
+  </link>
+  <joint name="claw_jaw_right_joint" type="revolute">
+    <parent link="base_link" />
+    <child link="claw_jaw_right_link" />
+    <origin xyz="0.215000 -0.018000 -0.119000" rpy="0 0 0" />
+    <axis xyz="0 0 1" />
+    <limit lower="-0.7500" upper="0.1100" effort="5.0" velocity="2.5" />
+  </joint>
+  <transmission name="claw_jaw_right_joint_trans">
+    <type>transmission_interface/SimpleTransmission</type>
+    <joint name="claw_jaw_right_joint">
+      <hardwareInterface>hardware_interface/PositionJointInterface</hardwareInterface>
+    </joint>
+    <actuator name="claw_jaw_right_joint_motor">
+      <mechanicalReduction>1</mechanicalReduction>
+    </actuator>
+  </transmission>
+  <gazebo>
+    <plugin filename="gz-sim-joint-position-controller-system" name="gz::sim::systems::JointPositionController">
+      <joint_name>claw_jaw_right_joint</joint_name>
+      <topic>/model/sub_unit_0_2/joint/claw_jaw_right_joint/cmd_pos</topic>
+      <use_velocity_commands>true</use_velocity_commands>
+      <initial_position>0.0</initial_position>
+      <cmd_max>2.5</cmd_max>
+      <cmd_min>-2.5</cmd_min>
+    </plugin>
+  </gazebo>
+  <gazebo>
+    <plugin filename="gz-sim-hydrodynamics-system" name="gz::sim::systems::Hydrodynamics">
+      <link_name>base_link</link_name>
+      <xUabsU>-28.0</xUabsU>
+      <xU>-4.0</xU>
+      <yVabsV>-32.0</yVabsV>
+      <yV>-4.0</yV>
+      <zWabsW>-55.0</zWabsW>
+      <zW>-6.0</zW>
+      <kPabsP>-1.2</kPabsP>
+      <kP>-0.3</kP>
+      <mQabsQ>-1.5</mQabsQ>
+      <mQ>-0.3</mQ>
+      <nRabsR>-1.8</nRabsR>
+      <nR>-0.4</nR>
+    </plugin>
+  </gazebo>
+  <gazebo>
+    <plugin filename="gz-sim-joint-state-publisher-system" name="gz::sim::systems::JointStatePublisher" />
+  </gazebo>
+  <ros2_control name="sub_unit_0_2_hardware" type="system">
+    <hardware>
+      <plugin>gz_ros2_control/GazeboSimSystem</plugin>
+    </hardware>
+    <joint name="thruster_fl_prop_joint">
+      <command_interface name="velocity" />
+      <state_interface name="position" />
+      <state_interface name="velocity" />
+    </joint>
+    <joint name="thruster_fr_prop_joint">
+      <command_interface name="velocity" />
+      <state_interface name="position" />
+      <state_interface name="velocity" />
+    </joint>
+    <joint name="thruster_rl_prop_joint">
+      <command_interface name="velocity" />
+      <state_interface name="position" />
+      <state_interface name="velocity" />
+    </joint>
+    <joint name="thruster_rr_prop_joint">
+      <command_interface name="velocity" />
+      <state_interface name="position" />
+      <state_interface name="velocity" />
+    </joint>
+    <joint name="pump_left_in_impeller_joint">
+      <command_interface name="velocity" />
+      <state_interface name="position" />
+      <state_interface name="velocity" />
+    </joint>
+    <joint name="pump_left_out_impeller_joint">
+      <command_interface name="velocity" />
+      <state_interface name="position" />
+      <state_interface name="velocity" />
+    </joint>
+    <joint name="pump_right_in_impeller_joint">
+      <command_interface name="velocity" />
+      <state_interface name="position" />
+      <state_interface name="velocity" />
+    </joint>
+    <joint name="pump_right_out_impeller_joint">
+      <command_interface name="velocity" />
+      <state_interface name="position" />
+      <state_interface name="velocity" />
+    </joint>
+    <joint name="pump_back_left_in_impeller_joint">
+      <command_interface name="velocity" />
+      <state_interface name="position" />
+      <state_interface name="velocity" />
+    </joint>
+    <joint name="pump_back_left_out_impeller_joint">
+      <command_interface name="velocity" />
+      <state_interface name="position" />
+      <state_interface name="velocity" />
+    </joint>
+    <joint name="pump_back_right_in_impeller_joint">
+      <command_interface name="velocity" />
+      <state_interface name="position" />
+      <state_interface name="velocity" />
+    </joint>
+    <joint name="pump_back_right_out_impeller_joint">
+      <command_interface name="velocity" />
+      <state_interface name="position" />
+      <state_interface name="velocity" />
+    </joint>
+    <joint name="claw_jaw_left_joint">
+      <command_interface name="position" />
+      <state_interface name="position" />
+      <state_interface name="velocity" />
+    </joint>
+    <joint name="claw_jaw_right_joint">
+      <command_interface name="position" />
+      <state_interface name="position" />
+      <state_interface name="velocity" />
+    </joint>
+  </ros2_control>
+</robot>

@@ -1,0 +1,403 @@
+<?xml version="1.0"?>
+<sdf version="1.11">
+  <world name="robosub_pond">
+    <physics name="1ms" type="ode">
+      <max_step_size>0.002</max_step_size>
+      <real_time_factor>1.0</real_time_factor>
+    </physics>
+    <gravity>0 0 -9.81</gravity>
+    <scene>
+      <ambient>0.55 0.62 0.70 1</ambient>
+      <background>0.70 0.84 0.96 1</background>
+      <shadows>true</shadows>
+    </scene>
+    <light type="directional" name="sun">
+      <cast_shadows>true</cast_shadows>
+      <pose>0.000000 0.000000 10.000000 0.000000 0.000000 0.000000</pose>
+      <diffuse>0.95 0.95 0.90 1</diffuse>
+      <specular>0.4 0.4 0.4 1</specular>
+      <direction>-0.35 0.25 -0.90</direction>
+    </light>
+    <plugin filename="gz-sim-physics-system" name="gz::sim::systems::Physics" />
+    <plugin filename="gz-sim-user-commands-system" name="gz::sim::systems::UserCommands" />
+    <plugin filename="gz-sim-scene-broadcaster-system" name="gz::sim::systems::SceneBroadcaster" />
+    <plugin filename="gz-sim-sensors-system" name="gz::sim::systems::Sensors">
+      <render_engine>ogre2</render_engine>
+    </plugin>
+    <plugin filename="gz-sim-imu-system" name="gz::sim::systems::Imu" />
+    <plugin filename="gz-sim-apply-link-wrench-system" name="gz::sim::systems::ApplyLinkWrench" />
+    <plugin filename="gz-sim-buoyancy-system" name="gz::sim::systems::Buoyancy">
+      <graded_buoyancy>
+        <default_density>1000</default_density>
+        <density_change>
+          <above_depth>0</above_depth>
+          <density>1.2</density>
+        </density_change>
+      </graded_buoyancy>
+    </plugin>
+    <model name="pond_structure">
+      <static>true</static>
+      <pose>0.000000 0.000000 0.000000 0.000000 0.000000 0.000000</pose>
+      <link name="pond_link">
+        <visual name="pond_floor_vis">
+          <pose relative_to="pond_link">0.000000 0.000000 -1.319200 0.000000 0.000000 0.000000</pose>
+          <cast_shadows>true</cast_shadows>
+          <geometry>
+            <box>
+              <size>12.800000 12.800000 0.200000</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>0.58 0.56 0.48 1</ambient>
+            <diffuse>0.68 0.65 0.55 1</diffuse>
+            <specular>0.15 0.15 0.15 1</specular>
+          </material>
+        </visual>
+        <collision name="pond_floor_col">
+          <pose relative_to="pond_link">0.000000 0.000000 -1.319200 0.000000 0.000000 0.000000</pose>
+          <geometry>
+            <box>
+              <size>12.800000 12.800000 0.200000</size>
+            </box>
+          </geometry>
+        </collision>
+        <visual name="wall_north_vis">
+          <pose relative_to="pond_link">6.200000 0.000000 -0.434600 0.000000 0.000000 0.000000</pose>
+          <cast_shadows>true</cast_shadows>
+          <geometry>
+            <box>
+              <size>0.400000 12.800000 1.569200</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>0.52 0.55 0.58 1</ambient>
+            <diffuse>0.62 0.65 0.68 1</diffuse>
+            <specular>0.15 0.15 0.15 1</specular>
+          </material>
+        </visual>
+        <collision name="wall_north_col">
+          <pose relative_to="pond_link">6.200000 0.000000 -0.434600 0.000000 0.000000 0.000000</pose>
+          <geometry>
+            <box>
+              <size>0.400000 12.800000 1.569200</size>
+            </box>
+          </geometry>
+        </collision>
+        <visual name="wall_south_vis">
+          <pose relative_to="pond_link">-6.200000 0.000000 -0.434600 0.000000 0.000000 0.000000</pose>
+          <cast_shadows>true</cast_shadows>
+          <geometry>
+            <box>
+              <size>0.400000 12.800000 1.569200</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>0.52 0.55 0.58 1</ambient>
+            <diffuse>0.62 0.65 0.68 1</diffuse>
+            <specular>0.15 0.15 0.15 1</specular>
+          </material>
+        </visual>
+        <collision name="wall_south_col">
+          <pose relative_to="pond_link">-6.200000 0.000000 -0.434600 0.000000 0.000000 0.000000</pose>
+          <geometry>
+            <box>
+              <size>0.400000 12.800000 1.569200</size>
+            </box>
+          </geometry>
+        </collision>
+        <visual name="wall_east_vis">
+          <pose relative_to="pond_link">0.000000 6.200000 -0.434600 0.000000 0.000000 0.000000</pose>
+          <cast_shadows>true</cast_shadows>
+          <geometry>
+            <box>
+              <size>12.000000 0.400000 1.569200</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>0.52 0.55 0.58 1</ambient>
+            <diffuse>0.62 0.65 0.68 1</diffuse>
+            <specular>0.15 0.15 0.15 1</specular>
+          </material>
+        </visual>
+        <collision name="wall_east_col">
+          <pose relative_to="pond_link">0.000000 6.200000 -0.434600 0.000000 0.000000 0.000000</pose>
+          <geometry>
+            <box>
+              <size>12.000000 0.400000 1.569200</size>
+            </box>
+          </geometry>
+        </collision>
+        <visual name="wall_west_vis">
+          <pose relative_to="pond_link">0.000000 -6.200000 -0.434600 0.000000 0.000000 0.000000</pose>
+          <cast_shadows>true</cast_shadows>
+          <geometry>
+            <box>
+              <size>12.000000 0.400000 1.569200</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>0.52 0.55 0.58 1</ambient>
+            <diffuse>0.62 0.65 0.68 1</diffuse>
+            <specular>0.15 0.15 0.15 1</specular>
+          </material>
+        </visual>
+        <collision name="wall_west_col">
+          <pose relative_to="pond_link">0.000000 -6.200000 -0.434600 0.000000 0.000000 0.000000</pose>
+          <geometry>
+            <box>
+              <size>12.000000 0.400000 1.569200</size>
+            </box>
+          </geometry>
+        </collision>
+        <visual name="floor_marker_-2_vis">
+          <pose relative_to="pond_link">-2.000000 0.000000 -1.217200 0.000000 0.000000 0.000000</pose>
+          <cast_shadows>true</cast_shadows>
+          <geometry>
+            <box>
+              <size>0.050000 8.000000 0.004000</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>0.22 0.25 0.28 1</ambient>
+            <diffuse>0.28 0.31 0.34 1</diffuse>
+            <specular>0.15 0.15 0.15 1</specular>
+          </material>
+        </visual>
+        <visual name="floor_marker_+0_vis">
+          <pose relative_to="pond_link">0.000000 0.000000 -1.217200 0.000000 0.000000 0.000000</pose>
+          <cast_shadows>true</cast_shadows>
+          <geometry>
+            <box>
+              <size>0.050000 8.000000 0.004000</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>0.22 0.25 0.28 1</ambient>
+            <diffuse>0.28 0.31 0.34 1</diffuse>
+            <specular>0.15 0.15 0.15 1</specular>
+          </material>
+        </visual>
+        <visual name="floor_marker_+2_vis">
+          <pose relative_to="pond_link">2.000000 0.000000 -1.217200 0.000000 0.000000 0.000000</pose>
+          <cast_shadows>true</cast_shadows>
+          <geometry>
+            <box>
+              <size>0.050000 8.000000 0.004000</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>0.22 0.25 0.28 1</ambient>
+            <diffuse>0.28 0.31 0.34 1</diffuse>
+            <specular>0.15 0.15 0.15 1</specular>
+          </material>
+        </visual>
+        <visual name="floor_marker_+4_vis">
+          <pose relative_to="pond_link">4.000000 0.000000 -1.217200 0.000000 0.000000 0.000000</pose>
+          <cast_shadows>true</cast_shadows>
+          <geometry>
+            <box>
+              <size>0.050000 8.000000 0.004000</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>0.22 0.25 0.28 1</ambient>
+            <diffuse>0.28 0.31 0.34 1</diffuse>
+            <specular>0.15 0.15 0.15 1</specular>
+          </material>
+        </visual>
+      </link>
+    </model>
+    <model name="pond_water">
+      <static>true</static>
+      <pose>0.000000 0.000000 0.000000 0.000000 0.000000 0.000000</pose>
+      <link name="water_link">
+        <visual name="water_volume_vis">
+          <pose relative_to="water_link">0.000000 0.000000 -0.609600 0.000000 0.000000 0.000000</pose>
+          <cast_shadows>false</cast_shadows>
+          <geometry>
+            <box>
+              <size>12.000000 12.000000 1.219200</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>0.05 0.32 0.55 0.28</ambient>
+            <diffuse>0.08 0.44 0.72 0.28</diffuse>
+            <specular>0.15 0.15 0.15 1</specular>
+          </material>
+        </visual>
+        <visual name="water_surface_vis">
+          <pose relative_to="water_link">0.000000 0.000000 0.000000 0.000000 0.000000 0.000000</pose>
+          <cast_shadows>false</cast_shadows>
+          <geometry>
+            <box>
+              <size>12.000000 12.000000 0.004000</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>0.12 0.48 0.76 0.36</ambient>
+            <diffuse>0.18 0.58 0.86 0.36</diffuse>
+            <specular>0.15 0.15 0.15 1</specular>
+          </material>
+        </visual>
+      </link>
+    </model>
+    <model name="robosub_gate">
+      <static>true</static>
+      <pose relative_to="world">2.500000 0.000000 -1.219200 0.000000 0.000000 0.000000</pose>
+      <link name="gate_link">
+        <visual name="gate_left_post_vis">
+          <pose relative_to="gate_link">0.000000 0.700000 0.475000 0.000000 0.000000 0.000000</pose>
+          <cast_shadows>true</cast_shadows>
+          <geometry>
+            <box>
+              <size>0.050000 0.050000 0.950000</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>0.95 0.40 0.05 1</ambient>
+            <diffuse>0.98 0.45 0.08 1</diffuse>
+            <specular>0.15 0.15 0.15 1</specular>
+          </material>
+        </visual>
+        <collision name="gate_left_post_col">
+          <pose relative_to="gate_link">0.000000 0.700000 0.475000 0.000000 0.000000 0.000000</pose>
+          <geometry>
+            <box>
+              <size>0.050000 0.050000 0.950000</size>
+            </box>
+          </geometry>
+        </collision>
+        <visual name="gate_right_post_vis">
+          <pose relative_to="gate_link">0.000000 -0.700000 0.475000 0.000000 0.000000 0.000000</pose>
+          <cast_shadows>true</cast_shadows>
+          <geometry>
+            <box>
+              <size>0.050000 0.050000 0.950000</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>0.95 0.40 0.05 1</ambient>
+            <diffuse>0.98 0.45 0.08 1</diffuse>
+            <specular>0.15 0.15 0.15 1</specular>
+          </material>
+        </visual>
+        <collision name="gate_right_post_col">
+          <pose relative_to="gate_link">0.000000 -0.700000 0.475000 0.000000 0.000000 0.000000</pose>
+          <geometry>
+            <box>
+              <size>0.050000 0.050000 0.950000</size>
+            </box>
+          </geometry>
+        </collision>
+        <visual name="gate_top_bar_vis">
+          <pose relative_to="gate_link">0.000000 0.000000 0.950000 0.000000 0.000000 0.000000</pose>
+          <cast_shadows>true</cast_shadows>
+          <geometry>
+            <box>
+              <size>0.050000 1.450000 0.050000</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>0.95 0.40 0.05 1</ambient>
+            <diffuse>0.98 0.45 0.08 1</diffuse>
+            <specular>0.15 0.15 0.15 1</specular>
+          </material>
+        </visual>
+        <collision name="gate_top_bar_col">
+          <pose relative_to="gate_link">0.000000 0.000000 0.950000 0.000000 0.000000 0.000000</pose>
+          <geometry>
+            <box>
+              <size>0.050000 1.450000 0.050000</size>
+            </box>
+          </geometry>
+        </collision>
+        <visual name="gate_base_left_vis">
+          <pose relative_to="gate_link">0.000000 0.700000 0.015000 0.000000 0.000000 0.000000</pose>
+          <cast_shadows>true</cast_shadows>
+          <geometry>
+            <box>
+              <size>0.500000 0.120000 0.030000</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>0.20 0.22 0.24 1</ambient>
+            <diffuse>0.25 0.28 0.30 1</diffuse>
+            <specular>0.15 0.15 0.15 1</specular>
+          </material>
+        </visual>
+        <collision name="gate_base_left_col">
+          <pose relative_to="gate_link">0.000000 0.700000 0.015000 0.000000 0.000000 0.000000</pose>
+          <geometry>
+            <box>
+              <size>0.500000 0.120000 0.030000</size>
+            </box>
+          </geometry>
+        </collision>
+        <visual name="gate_base_right_vis">
+          <pose relative_to="gate_link">0.000000 -0.700000 0.015000 0.000000 0.000000 0.000000</pose>
+          <cast_shadows>true</cast_shadows>
+          <geometry>
+            <box>
+              <size>0.500000 0.120000 0.030000</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>0.20 0.22 0.24 1</ambient>
+            <diffuse>0.25 0.28 0.30 1</diffuse>
+            <specular>0.15 0.15 0.15 1</specular>
+          </material>
+        </visual>
+        <collision name="gate_base_right_col">
+          <pose relative_to="gate_link">0.000000 -0.700000 0.015000 0.000000 0.000000 0.000000</pose>
+          <geometry>
+            <box>
+              <size>0.500000 0.120000 0.030000</size>
+            </box>
+          </geometry>
+        </collision>
+      </link>
+    </model>
+    <model name="grab_target_marker">
+      <pose relative_to="world">1.000000 0.000000 -1.159200 0.000000 0.000000 0.000000</pose>
+      <link name="marker_link">
+        <inertial>
+          <mass>0.55</mass>
+          <inertia>
+            <ixx>0.00078</ixx>
+            <ixy>0.0</ixy>
+            <ixz>0.0</ixz>
+            <iyy>0.00078</iyy>
+            <iyz>0.0</iyz>
+            <izz>0.00025</izz>
+          </inertia>
+        </inertial>
+        <visual name="marker_vis">
+          <geometry>
+            <cylinder>
+              <radius>0.03</radius>
+              <length>0.12</length>
+            </cylinder>
+          </geometry>
+          <material>
+            <ambient>0.95 0.78 0.08 1</ambient>
+            <diffuse>0.98 0.82 0.10 1</diffuse>
+            <specular>0.15 0.15 0.15 1</specular>
+          </material>
+        </visual>
+        <collision name="marker_col">
+          <geometry>
+            <cylinder>
+              <radius>0.03</radius>
+              <length>0.12</length>
+            </cylinder>
+          </geometry>
+        </collision>
+      </link>
+    </model>
+    <include>
+      <uri>sub_unit_0_2.urdf</uri>
+      <name>sub_unit_0_2</name>
+      <pose>0.000000 0.000000 -0.450000 0.000000 0.000000 0.000000</pose>
+    </include>
+  </world>
+</sdf>
