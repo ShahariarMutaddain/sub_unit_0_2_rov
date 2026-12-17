@@ -29,6 +29,8 @@ import threading
 import time
 import tty
 
+from sub_autonomy import AutonomousMission
+
 MODEL = "sub_unit_0_2"
 WORLD = "robosub_pond"
 THRUSTER_PWM_SCALE = 0.30  # 30% thruster output scaling
@@ -226,6 +228,7 @@ def print_help(pwm_scale: float):
         "  R : Neutral Hover (-0.50 N trim, pumps OFF)\n"
         "  O : Open Claw Jaws\n"
         "  C : Close Claw Jaws\n"
+        "  P : Toggle Manual <-> Autonomous Mode (scout -> ask target -> pick & surface)\n"
         f"  1-4 : Test individual thrusters FL / FR / RL / RR (@ {pct}% PWM)\n"
         "  Space / X : Stop Thrusters & Pumps (hold depth)\n"
         "  Ctrl+C / Esc : Quit\n"
@@ -241,6 +244,33 @@ def interactive_loop(pwm_scale: float = THRUSTER_PWM_SCALE):
     depth_state = "hover"  # "hover" | "diving" | "rising"
     hold_deadline = 0.0
     hold_start = 0.0
+    mode_lock = threading.Lock()
+    print_lock = threading.Lock()
+    auto_mode = False
+
+    def tprint(msg: str):
+        with print_lock:
+            sys.stdout.write("\r" + msg.replace("\n", "\r\n") + "\r\n")
+            sys.stdout.flush()
+
+    def on_auto_finished(msg: str):
+        nonlocal auto_mode, depth_state
+        with mode_lock:
+            auto_mode = False
+            depth_state = "hover"
+        tprint(msg)
+
+    auto = AutonomousMission(
+        set_thrusters=lambda fl, fr, rl, rr: set_thrusters(fl, fr, rl, rr, pwm_scale),
+        set_pumps=set_pumps,
+        set_ballast_force=lambda fz: set_ballast_force(fz, sync=False),
+        set_claw=set_claw,
+        tprint=tprint,
+        on_exit_to_manual=on_auto_finished,
+        hover_trim_n=HOVER_TRIM_N,
+        dive_wrench_n=DIVE_WRENCH_N,
+        rise_wrench_n=RISE_WRENCH_N,
+    )
 
     # Initialize neutral hover so sub holds depth immediately on start
     set_pumps(0.0, 0.0)
@@ -251,17 +281,20 @@ def interactive_loop(pwm_scale: float = THRUSTER_PWM_SCALE):
         while True:
             now = time.monotonic()
 
-            # Check if Q or E was released
-            if depth_state in ("diving", "rising") and now >= hold_deadline:
+            with mode_lock:
+                in_auto = auto_mode
+
+            # Check if Q or E was released (manual mode only)
+            if not in_auto and depth_state in ("diving", "rising") and now >= hold_deadline:
                 elapsed = now - hold_start
                 set_pumps(0.0, 0.0)
                 set_ballast_force(HOVER_TRIM_N, sync=False)
                 depth_state = "hover"
-                print(
-                    f"\r[CMD] Depth Held (pumps OFF after {elapsed:.2f}s, -0.50 N hover)   ",
-                    end="",
-                    flush=True,
-                )
+                with print_lock:
+                    sys.stdout.write(
+                        f"\r[CMD] Depth Held (pumps OFF after {elapsed:.2f}s, -0.50 N hover)   "
+                    )
+                    sys.stdout.flush()
 
             r, _, _ = select.select([fd], [], [], 0.02)
             if not r:
@@ -278,14 +311,47 @@ def interactive_loop(pwm_scale: float = THRUSTER_PWM_SCALE):
                 if ch in ("\x03", "\x1b"):  # Ctrl+C or Esc
                     quit_requested = True
                     break
-                elif ch == "q":
+
+                if ch == "p":
+                    with mode_lock:
+                        auto_mode = not auto_mode
+                        new_auto = auto_mode
+                        depth_state = "hover"
+                    if new_auto:
+                        set_thrusters(0.0, 0.0, 0.0, 0.0, pwm_scale)
+                        set_pumps(0.0, 0.0)
+                        set_ballast_force(HOVER_TRIM_N, sync=False)
+                        tprint("\n[MODE] AUTONOMOUS CONTROL ON (press P anytime to return to Manual)")
+                        auto.start()
+                    else:
+                        auto.stop()
+                        tprint("\n[MODE] MANUAL CONTROL ON (autonomous stopped)")
+                    continue
+
+                with mode_lock:
+                    in_auto = auto_mode
+
+                if in_auto:
+                    if ch in (" ", "x"):
+                        with mode_lock:
+                            auto_mode = False
+                            depth_state = "hover"
+                        auto.stop()
+                        tprint("\n[MODE] Emergency Stop -> MANUAL CONTROL ON")
+                    elif auto.awaiting_choice and (ch.isdigit() or ch == "s"):
+                        auto.submit_choice(ch)
+                    continue
+
+                if ch == "q":
                     if depth_state != "diving":
                         depth_state = "diving"
                         hold_start = now
                         set_pumps(45.0, 0.0)
                         set_ballast_force(DIVE_WRENCH_N, sync=False)
                         hold_deadline = time.monotonic() + INITIAL_HOLD_TIMEOUT_S
-                        print("\r[CMD] Diving (intake pumps ON while Q held)...        ", end="", flush=True)
+                        with print_lock:
+                            sys.stdout.write("\r[CMD] Diving (intake pumps ON while Q held)...        ")
+                            sys.stdout.flush()
                     else:
                         hold_deadline = now + REPEAT_HOLD_TIMEOUT_S
                 elif ch == "e":
@@ -295,57 +361,85 @@ def interactive_loop(pwm_scale: float = THRUSTER_PWM_SCALE):
                         set_pumps(0.0, 45.0)
                         set_ballast_force(RISE_WRENCH_N, sync=False)
                         hold_deadline = time.monotonic() + INITIAL_HOLD_TIMEOUT_S
-                        print("\r[CMD] Rising (drain pumps ON while E held)...         ", end="", flush=True)
+                        with print_lock:
+                            sys.stdout.write("\r[CMD] Rising (drain pumps ON while E held)...         ")
+                            sys.stdout.flush()
                     else:
                         hold_deadline = now + REPEAT_HOLD_TIMEOUT_S
                 elif ch == "r":
                     depth_state = "hover"
                     set_pumps(0.0, 0.0)
                     set_ballast_force(HOVER_TRIM_N, sync=False)
-                    print("\r[CMD] Neutral Hover (-0.50 N trim, pumps OFF)         ", end="", flush=True)
+                    with print_lock:
+                        sys.stdout.write("\r[CMD] Neutral Hover (-0.50 N trim, pumps OFF)         ")
+                        sys.stdout.flush()
                 elif ch == "w":
                     set_thrusters(-4.5, -4.5, -4.5, -4.5, pwm_scale)
-                    print(f"\r[CMD] Forward ({pct}% PWM = {-4.5*pwm_scale:.2f} N)               ", end="", flush=True)
+                    with print_lock:
+                        sys.stdout.write(f"\r[CMD] Forward ({pct}% PWM = {-4.5*pwm_scale:.2f} N)               ")
+                        sys.stdout.flush()
                 elif ch == "s":
                     set_thrusters(4.5, 4.5, 4.5, 4.5, pwm_scale)
-                    print(f"\r[CMD] Reverse ({pct}% PWM = {4.5*pwm_scale:+.2f} N)               ", end="", flush=True)
+                    with print_lock:
+                        sys.stdout.write(f"\r[CMD] Reverse ({pct}% PWM = {4.5*pwm_scale:+.2f} N)               ")
+                        sys.stdout.flush()
                 elif ch == "a":
                     set_thrusters(3.5, -5.0, 3.5, -5.0, pwm_scale)
-                    print(f"\r[CMD] Yaw Left ({pct}% PWM)                             ", end="", flush=True)
+                    with print_lock:
+                        sys.stdout.write(f"\r[CMD] Yaw Left ({pct}% PWM)                             ")
+                        sys.stdout.flush()
                 elif ch == "d":
                     set_thrusters(-5.0, 3.5, -5.0, 3.5, pwm_scale)
-                    print(f"\r[CMD] Yaw Right ({pct}% PWM)                            ", end="", flush=True)
+                    with print_lock:
+                        sys.stdout.write(f"\r[CMD] Yaw Right ({pct}% PWM)                            ")
+                        sys.stdout.flush()
                 elif ch == "1":
                     set_thrusters(-4.5, 0.0, 0.0, 0.0, pwm_scale)
-                    print(f"\r[CMD] Thruster FL only ({pct}% PWM = {-4.5*pwm_scale:.2f} N)        ", end="", flush=True)
+                    with print_lock:
+                        sys.stdout.write(f"\r[CMD] Thruster FL only ({pct}% PWM = {-4.5*pwm_scale:.2f} N)        ")
+                        sys.stdout.flush()
                 elif ch == "2":
                     set_thrusters(0.0, -4.5, 0.0, 0.0, pwm_scale)
-                    print(f"\r[CMD] Thruster FR only ({pct}% PWM = {-4.5*pwm_scale:.2f} N)        ", end="", flush=True)
+                    with print_lock:
+                        sys.stdout.write(f"\r[CMD] Thruster FR only ({pct}% PWM = {-4.5*pwm_scale:.2f} N)        ")
+                        sys.stdout.flush()
                 elif ch == "3":
                     set_thrusters(0.0, 0.0, -4.5, 0.0, pwm_scale)
-                    print(f"\r[CMD] Thruster RL only ({pct}% PWM = {-4.5*pwm_scale:.2f} N)        ", end="", flush=True)
+                    with print_lock:
+                        sys.stdout.write(f"\r[CMD] Thruster RL only ({pct}% PWM = {-4.5*pwm_scale:.2f} N)        ")
+                        sys.stdout.flush()
                 elif ch == "4":
                     set_thrusters(0.0, 0.0, 0.0, -4.5, pwm_scale)
-                    print(f"\r[CMD] Thruster RR only ({pct}% PWM = {-4.5*pwm_scale:.2f} N)        ", end="", flush=True)
+                    with print_lock:
+                        sys.stdout.write(f"\r[CMD] Thruster RR only ({pct}% PWM = {-4.5*pwm_scale:.2f} N)        ")
+                        sys.stdout.flush()
                 elif ch == "o":
                     set_claw(0.65)
-                    print("\r[CMD] Claw Open                                        ", end="", flush=True)
+                    with print_lock:
+                        sys.stdout.write("\r[CMD] Claw Open                                        ")
+                        sys.stdout.flush()
                 elif ch == "c":
                     set_claw(-0.10)
-                    print("\r[CMD] Claw Closed                                      ", end="", flush=True)
+                    with print_lock:
+                        sys.stdout.write("\r[CMD] Claw Closed                                      ")
+                        sys.stdout.flush()
                 elif ch in (" ", "x"):
                     depth_state = "hover"
                     set_thrusters(0.0, 0.0, 0.0, 0.0, pwm_scale)
                     set_pumps(0.0, 0.0)
                     set_ballast_force(HOVER_TRIM_N, sync=False)
-                    print("\r[CMD] Stopped & Holding Depth (-0.50 N trim)           ", end="", flush=True)
+                    with print_lock:
+                        sys.stdout.write("\r[CMD] Stopped & Holding Depth (-0.50 N trim)           ")
+                        sys.stdout.flush()
 
             if quit_requested:
+                auto.stop()
                 set_thrusters(0.0, 0.0, 0.0, 0.0, pwm_scale)
                 set_pumps(0.0, 0.0)
                 set_ballast_force(HOVER_TRIM_N, sync=True)
                 break
     finally:
+        auto.stop(quiet=True)
         termios.tcsetattr(fd, termios.TCSADRAIN, old_settings)
         GZ.close()
         print()

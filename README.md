@@ -1,9 +1,3 @@
-
-
-https://github.com/user-attachments/assets/5affd492-5b0a-49fa-9050-9f6bed907c81
-
-
-
 # sub_unit_0_2 Underwater ROV
 
 4-thruster vectored underwater ROV with 4 ballast tanks, 8 ballast pumps, syntactic foam buoyancy blocks, and a 2-jaw front gripper claw — packaged with analytic STEP CAD, Gazebo Harmonic URDF/SDF simulation, and a WSL2 teleop controller.
@@ -19,8 +13,9 @@ https://github.com/user-attachments/assets/5affd492-5b0a-49fa-9050-9f6bed907c81
 | `sub_unit_0_2.urdf` | **Robot description (URDF)** for Gazebo Harmonic (`gz sim`) and ROS 2. Defines 19 links, 18 joints, mass/inertia properties, collision volumes (`+0.50 N` submerged buoyancy), hydrodynamic damping, and all Gazebo actuator/sensor plugins. |
 | `sub_unit_0_2.py` | **URDF generator script** that programmatically writes `sub_unit_0_2.urdf`, calibrates mass/COB/COM for `+0.50 N` buoyancy and a `35 mm` upright righting arm, and sets joint limits and Gazebo plugins. |
 | `robosub_pond.sdf` | **Gazebo Harmonic test pond world** (`40 × 30 × 1.5 m` water volume at `z = 0` surface). Loads `Buoyancy`, `ApplyLinkWrench`, `Physics`, `Sensors`, `UserCommands`, `SceneBroadcaster`, `sub_unit_0_2.urdf` (spawned underwater at `z = -0.45 m`), a `robosub_gate`, and a `grab_target_marker`. |
-| `sub_control.py` | **Interactive WSL2 / Linux teleop controller** for driving thrusters (default `30%` PWM), holding dive/rise depth via ballast pumps + vertical wrench, and opening/closing the front claw. |
-| `sub_vision.py` | **Live Computer Vision viewer & runner** — opens a separate window showing what the submarine sees (annotated RGB + side-by-side depth map) in Gazebo OR on real ROV hardware (`RealSense` / USB webcam / YOLO). |
+| `sub_control.py` | **Interactive WSL2 / Linux teleop & mode-switch controller** — drives thrusters (`30%` PWM), hold-to-dive/rise depth (`Q`/`E`), claw (`O`/`C`), and toggles Manual <-> Autonomous control with `P`. |
+| `sub_autonomy.py` | **Autonomous Mission State Machine** — performs 360° scouting (`SCOUTING`), prints a numbered report of spotted objects (`ASK_TARGET`), visually servos to the chosen object (`APPROACH`), grabs it with the claw (`PICK`), and surfaces (`SURFACE`). |
+| `sub_vision.py` | **Live Computer Vision viewer & runner** — opens a separate window showing what the submarine sees (annotated RGB + side-by-side depth map) in Gazebo OR on real ROV hardware (`RealSense` / USB webcam / YOLO), and publishes live detections for `sub_autonomy.py`. |
 | `vision_core.py` | **Hardware-portable CV & 3D rangefinding library** (color + geometry detector, optional YOLOv8/ONNX inference, depth-map 3D ranging, monocular pinhole distance fallback, underwater white balance). |
 | `requirements_vision.txt` | **Python dependencies** for `sub_vision.py` (`numpy`, `opencv-python`, plus optional `pyrealsense2` and `ultralytics`). |
 | `sub_unit_0_2_meshes/` | **Binary STL visual meshes** (units in meters, `scale="1 1 1"`) referenced by `sub_unit_0_2.urdf`. |
@@ -92,7 +87,7 @@ https://github.com/user-attachments/assets/5affd492-5b0a-49fa-9050-9f6bed907c81
 ### 1. Launch Gazebo
 
 ```bash
-rm -rf sub_unit_0_2_rov && git clone https://github.com/ShahariarMutaddain/sub_unit_0_2_rov.git
+git clone https://github.com/ShahariarMutaddain/sub_unit_0_2_rov.git
 cd sub_unit_0_2_rov
 export GZ_SIM_RESOURCE_PATH="$PWD:${GZ_SIM_RESOURCE_PATH}"
 gz sim -r robosub_pond.sdf
@@ -152,7 +147,8 @@ python3 sub_vision.py --source realsense --headless --print-json
 | `E` (Hold) | **Rise while held:** spins all 4 drain pumps (`45 rad/s`) and applies `+3.50 N` upward wrench; releasing stops pumps and holds current depth (`-0.50 N` trim) |
 | `R` | Reset / Hold neutral hover (`-0.50 N` trim, pumps OFF) |
 | `O` / `C` | Open (`±0.65 rad`) / Close (`∓0.10 rad`) claw jaws |
-| `Space` / `X` | Stop thrusters & pumps and hold current depth |
+| `P` | **Toggle Manual <-> Autonomous Mode:** scouts 360°, lists all spotted objects & distances, asks which number (`1-9`) to pick and surface, then executes. Press `P` again anytime to immediately take back Manual control. |
+| `Space` / `X` | Stop thrusters & pumps and hold current depth (also exits Autonomous mode to Manual) |
 | `Ctrl+C` / `Esc` | Stop and quit |
 
 ### One-Shot CLI Examples
@@ -165,9 +161,3 @@ python3 sub_control.py --cmd close
 python3 sub_control.py --pwm 0.50 --cmd forward
 python3 sub_control.py --thrusters -4.5 -4.5 -4.5 -4.5
 ```
-<img width="900" height="675" alt="back" src="https://github.com/user-attachments/assets/a235943b-2148-43b4-9347-462ceaf65232" />
-<img width="900" height="675" alt="top" src="https://github.com/user-attachments/assets/ebd77d86-ac46-499f-881a-3618981938f2" />
-<img width="900" height="675" alt="front" src="https://github.com/user-attachments/assets/6ca54174-051f-43f0-a911-d5e008e7854a" />
-<img width="900" height="675" alt="right" src="https://github.com/user-attachments/assets/b91139c0-0aa3-4862-86f3-49fed59b76bb" />
-<img width="900" height="675" alt="iso" src="https://github.com/user-attachments/assets/8441f54d-dd58-4209-b921-4390ea6598e8" />
-<img width="900" height="675" alt="section_y" src="https://github.com/user-attachments/assets/df05cd43-8992-4e20-b871-a4a9561016ae" />

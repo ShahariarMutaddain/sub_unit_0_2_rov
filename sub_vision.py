@@ -21,6 +21,7 @@ import argparse
 import base64
 from datetime import datetime
 import json
+import os
 import subprocess
 import sys
 import threading
@@ -272,6 +273,25 @@ class DetectionPublisher:
         self._pub.publish(msg)
 
 
+def write_vision_state(path: str, source_label: str, width: int, height: int, detections):
+    """Atomically publish latest vision detections for sub_control.py / autonomous mode."""
+    payload = {
+        "timestamp": time.time(),
+        "monotonic": time.monotonic(),
+        "source": source_label,
+        "width": int(width),
+        "height": int(height),
+        "detections": [d.to_dict() for d in detections],
+    }
+    tmp = f"{path}.tmp"
+    try:
+        with open(tmp, "w", encoding="utf-8") as f:
+            json.dump(payload, f)
+        os.replace(tmp, path)
+    except Exception:
+        pass
+
+
 def main():
     parser = argparse.ArgumentParser(description="Live submarine camera vision & distance measurement")
     parser.add_argument(
@@ -292,6 +312,11 @@ def main():
     parser.add_argument("--headless", action="store_true", help="Run without opening a GUI window")
     parser.add_argument("--print-json", action="store_true", help="Print detection JSON lines to stdout")
     parser.add_argument("--publish-detections", action="store_true", help="Publish detections to /sub_unit_0_2/vision/detections")
+    parser.add_argument(
+        "--vision-file",
+        default="/tmp/sub_unit_0_2_vision.json",
+        help="Shared JSON state file read by sub_control.py autonomous mode (default: /tmp/sub_unit_0_2_vision.json)",
+    )
     args = parser.parse_args()
 
     src_arg = args.source.strip()
@@ -353,6 +378,9 @@ def main():
             fps = 0.85 * fps + 0.15 * (1.0 / dt) if fps > 0 else (1.0 / dt)
 
             detections = [] if args.raw else pipeline.process(bgr, intr, depth_m)
+
+            if args.vision_file:
+                write_vision_state(args.vision_file, source_label, intr.width, intr.height, detections)
 
             if pub is not None:
                 pub.publish(detections)
