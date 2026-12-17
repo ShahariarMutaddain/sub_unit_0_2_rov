@@ -1,6 +1,10 @@
 
 
-https://github.com/user-attachments/assets/3e6656fc-fdd8-49d5-8c16-27a0164b9848
+
+https://github.com/user-attachments/assets/c66159c2-cb35-463b-8280-8f92ea248759
+
+
+
 
 # sub_unit_0_2 Underwater ROV
 
