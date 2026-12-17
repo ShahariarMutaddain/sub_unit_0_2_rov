@@ -78,7 +78,17 @@
 ### 1. Launch Gazebo
 
 ```bash
-git clone https://github.com/ShahariarMutaddain/sub_unit_0_2_rov.git
+rm -rf sub_unit_0_2_rov && git clone https://github.com/ShahariarMutaddain/sub_unit_0_2_rov.git<img width="900" height="675" alt="top" src="https://github.com/user-attachments/assets/3b114df1-35e4-460c-a4f7-4216617eca5f" />
+<img width="900" height="675" alt="front" src="https://github.com/user-attachments/assets/063a08bd-b102-4b01-bcde-73368ba2ea6e" />
+<img width="900" height="675" alt="right" src="https://github.com/user-attachments/assets/9cf50a95-fe3f-47e6-a8dc-f3b3f14a8a85" />
+<img width="900" height="675" alt="iso" src="https://github.com/user-attachments/assets/58fda146-2d4f-4752-b1f7-1a013ae06ef0" />
+<img width="900" height="675" alt="section_y" src="https://github.com/user-attachments/assets/1d5913d8-1d8d-43c4-a764-856f83112428" />
+<img width="900" height="675" alt="back" src="https://github.com/user-attachments/assets/4212dccc-5629-4525-9271-1760e26fb45f" />
+
+
+https://github.com/user-attachments/assets/9de5b07b-dd25-485c-8d1f-c8d4efe784f5
+
+
 cd sub_unit_0_2_rov
 export GZ_SIM_RESOURCE_PATH="$PWD:${GZ_SIM_RESOURCE_PATH}"
 gz sim -r robosub_pond.sdf
