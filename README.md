@@ -1,3 +1,7 @@
+
+
+https://github.com/user-attachments/assets/3e6656fc-fdd8-49d5-8c16-27a0164b9848
+
 # sub_unit_0_2 Underwater ROV
 
 4-thruster vectored underwater ROV with 4 ballast tanks, 8 ballast pumps, syntactic foam buoyancy blocks, and a 2-jaw front gripper claw — packaged with analytic STEP CAD, Gazebo Harmonic URDF/SDF simulation, and a WSL2 teleop controller.
@@ -87,7 +91,7 @@
 ### 1. Launch Gazebo
 
 ```bash
-git clone https://github.com/ShahariarMutaddain/sub_unit_0_2_rov.git
+rm -rf sub_unit_0_2_rov && git clone https://github.com/ShahariarMutaddain/sub_unit_0_2_rov.git
 cd sub_unit_0_2_rov
 export GZ_SIM_RESOURCE_PATH="$PWD:${GZ_SIM_RESOURCE_PATH}"
 gz sim -r robosub_pond.sdf
@@ -161,3 +165,9 @@ python3 sub_control.py --cmd close
 python3 sub_control.py --pwm 0.50 --cmd forward
 python3 sub_control.py --thrusters -4.5 -4.5 -4.5 -4.5
 ```
+<img width="900" height="675" alt="back" src="https://github.com/user-attachments/assets/f62ea682-9a74-46d7-ae32-990db0af273d" />
+<img width="900" height="675" alt="top" src="https://github.com/user-attachments/assets/8d60a0cc-61ed-4e3d-b18a-669d3b55a8b5" />
+<img width="900" height="675" alt="front" src="https://github.com/user-attachments/assets/b60f1f82-2cf9-4d40-a3e2-90e492f6eacd" />
+<img width="900" height="675" alt="right" src="https://github.com/user-attachments/assets/926c6e81-2dd5-4260-b001-43ee94a911ea" />
+<img width="900" height="675" alt="iso" src="https://github.com/user-attachments/assets/374d74cc-32a2-4fe1-a327-2426fabbd1af" />
+<img width="900" height="675" alt="section_y" src="https://github.com/user-attachments/assets/ff17b62a-7a2d-435e-9696-0024f6ae3437" />
