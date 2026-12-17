@@ -1,0 +1,6 @@
+numpy>=1.24.0
+opencv-python>=4.8.0
+# Optional for real Intel RealSense D435/D455/D405 hardware:
+# pyrealsense2>=2.54.0
+# Optional for neural object detection (--model yolov8n.pt):
+# ultralytics>=8.0.0

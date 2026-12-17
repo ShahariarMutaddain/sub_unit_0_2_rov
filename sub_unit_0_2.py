@@ -444,6 +444,38 @@ def build_urdf():
         add_gazebo_joint_pos_plugin(robot, jjoint_name)
         controllable_pos_joints.append(jjoint_name)
 
+    # 4b. Front RGB-D Camera optical link (just outside the front dome apex, pitched 8 deg down)
+    cam_link = ET.SubElement(robot, "link", {"name": "camera_link"})
+    add_inertial(cam_link, mass=0.005, com_xyz=(0.0, 0.0, 0.0), i_tuple=(1e-6, 1e-6, 1e-6, 0.0, 0.0, 0.0))
+    cam_joint = ET.SubElement(robot, "joint", {"name": "camera_joint", "type": "fixed"})
+    ET.SubElement(cam_joint, "parent", {"link": "base_link"})
+    ET.SubElement(cam_joint, "child", {"link": "camera_link"})
+    ET.SubElement(cam_joint, "origin", {"xyz": "0.185000 0.000000 0.000000", "rpy": "0.000000 0.140000 0.000000"})
+    child_mass_moments.append((0.005, 0.185, 0.0, 0.0))
+
+    gz_cam_joint = ET.SubElement(robot, "gazebo", {"reference": "camera_joint"})
+    ET.SubElement(gz_cam_joint, "preserveFixedJoint").text = "true"
+
+    gz_cam = ET.SubElement(robot, "gazebo", {"reference": "camera_link"})
+    sensor = ET.SubElement(gz_cam, "sensor", {"name": "front_rgbd_camera", "type": "rgbd_camera"})
+    ET.SubElement(sensor, "topic").text = f"/{ROBOT_NAME}/camera"
+    ET.SubElement(sensor, "update_rate").text = "15"
+    ET.SubElement(sensor, "always_on").text = "1"
+    ET.SubElement(sensor, "visualize").text = "true"
+    cam_cfg = ET.SubElement(sensor, "camera")
+    ET.SubElement(cam_cfg, "horizontal_fov").text = "1.396263"  # 80 deg (aligned RGB + Depth)
+    img_cfg = ET.SubElement(cam_cfg, "image")
+    ET.SubElement(img_cfg, "width").text = "640"
+    ET.SubElement(img_cfg, "height").text = "480"
+    ET.SubElement(img_cfg, "format").text = "R8G8B8"
+    clip_cfg = ET.SubElement(cam_cfg, "clip")
+    ET.SubElement(clip_cfg, "near").text = "0.05"
+    ET.SubElement(clip_cfg, "far").text = "15.0"
+    d_cfg = ET.SubElement(cam_cfg, "depth_camera")
+    d_clip = ET.SubElement(d_cfg, "clip")
+    ET.SubElement(d_clip, "near").text = "0.08"
+    ET.SubElement(d_clip, "far").text = "15.0"
+
     # 5. Finalize base_link inertial to match +0.50 N constant buoyancy & 35 mm upright righting arm
     v_total = sum(v for v, _, _, _ in col_entries)
     cob_x = sum(v * x for v, x, _, _ in col_entries) / v_total

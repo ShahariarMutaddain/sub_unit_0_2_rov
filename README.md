@@ -1,13 +1,3 @@
-
-
-https://github.com/user-attachments/assets/b49c78fc-18e8-4961-8bff-3d0fe957f036
-
-<img width="900" height="675" alt="front" src="https://github.com/user-attachments/assets/4babe4be-9c04-45ee-a7b2-e4cabe2fe880" />
-<img width="900" height="675" alt="right" src="https://github.com/user-attachments/assets/2831e70d-5ed2-41a1-99df-b6bdc69f39ce" />
-<img width="900" height="675" alt="iso" src="https://github.com/user-attachments/assets/5f252d93-d26f-4819-a9f2-8654f13ecad8" />
-<img width="900" height="675" alt="section_y" src="https://github.com/user-attachments/assets/f40f9fd4-07dc-479f-9252-544262beb45d" />
-<img width="900" height="675" alt="back" src="https://github.com/user-attachments/assets/1dbcc3e7-4170-44f8-b7fd-d3718af5b87e" />
-<img width="900" height="675" alt="top" src="https://github.com/user-attachments/assets/9264be73-ec82-4b14-a57e-911d4d69bccb" />
 # sub_unit_0_2 Underwater ROV
 
 4-thruster vectored underwater ROV with 4 ballast tanks, 8 ballast pumps, syntactic foam buoyancy blocks, and a 2-jaw front gripper claw — packaged with analytic STEP CAD, Gazebo Harmonic URDF/SDF simulation, and a WSL2 teleop controller.
@@ -24,6 +14,9 @@ https://github.com/user-attachments/assets/b49c78fc-18e8-4961-8bff-3d0fe957f036
 | `sub_unit_0_2.py` | **URDF generator script** that programmatically writes `sub_unit_0_2.urdf`, calibrates mass/COB/COM for `+0.50 N` buoyancy and a `35 mm` upright righting arm, and sets joint limits and Gazebo plugins. |
 | `robosub_pond.sdf` | **Gazebo Harmonic test pond world** (`40 × 30 × 1.5 m` water volume at `z = 0` surface). Loads `Buoyancy`, `ApplyLinkWrench`, `Physics`, `Sensors`, `UserCommands`, `SceneBroadcaster`, `sub_unit_0_2.urdf` (spawned underwater at `z = -0.45 m`), a `robosub_gate`, and a `grab_target_marker`. |
 | `sub_control.py` | **Interactive WSL2 / Linux teleop controller** for driving thrusters (default `30%` PWM), holding dive/rise depth via ballast pumps + vertical wrench, and opening/closing the front claw. |
+| `sub_vision.py` | **Live Computer Vision viewer & runner** — opens a separate window showing what the submarine sees (annotated RGB + side-by-side depth map) in Gazebo OR on real ROV hardware (`RealSense` / USB webcam / YOLO). |
+| `vision_core.py` | **Hardware-portable CV & 3D rangefinding library** (color + geometry detector, optional YOLOv8/ONNX inference, depth-map 3D ranging, monocular pinhole distance fallback, underwater white balance). |
+| `requirements_vision.txt` | **Python dependencies** for `sub_vision.py` (`numpy`, `opencv-python`, plus optional `pyrealsense2` and `ultralytics`). |
 | `sub_unit_0_2_meshes/` | **Binary STL visual meshes** (units in meters, `scale="1 1 1"`) referenced by `sub_unit_0_2.urdf`. |
 | `.gitignore` | Ignores Python cache (`__pycache__/`, `*.pyc`), log files, and zip archives. |
 
@@ -66,6 +59,10 @@ https://github.com/user-attachments/assets/b49c78fc-18e8-4961-8bff-3d0fe957f036
    - `sub_control.py` scales thruster output to **`30%` PWM** by default (`1.35 N` per thruster at full stick) for smooth indoor/pond handling.
 6. **Front Gripper Claw (`Claw_Assembly`)**
    - 2 opposing revolute jaws (`claw_jaw_left_joint`, `claw_jaw_right_joint`) driven by Gazebo `JointPositionController` in velocity-command mode (`±2.5 rad/s`) with non-overlapping clevis and finger collision boxes.
+7. **Front RGB-D Camera & Computer Vision (`camera_link` + `sub_vision.py`)**
+   - Mounted at `(0.185, 0.0, 0.0) m` just clear of the front dome, pitched `8°` downward (`80°` HFOV, `640×480 @ 15 Hz`) so both the RoboSub gate and floor target marker are visible right from spawn.
+   - Publishes RGB (`/sub_unit_0_2/camera/image`), Depth (`/sub_unit_0_2/camera/depth_image`), PointCloud (`/sub_unit_0_2/camera/points`), and `camera_info`.
+   - `vision_core.py` + `sub_vision.py` identify objects and measure exact 3D distance (`Z`, `range`, `bearing_deg`) in Gazebo AND transfer directly to real hardware (`--source realsense` or `--source 0`).
 
 ---
 
@@ -80,6 +77,7 @@ https://github.com/user-attachments/assets/b49c78fc-18e8-4961-8bff-3d0fe957f036
 | `gz::sim::systems::JointPositionController` | `claw_jaw_{left,right}_joint` | `/model/sub_unit_0_2/joint/claw_jaw_{left,right}_joint/cmd_pos` (`gz.msgs.Double`, `rad`). |
 | `gz::sim::systems::ApplyLinkWrench` | World (`robosub_pond`) | `/world/robosub_pond/wrench/persistent` & `/wrench/clear` — applies net vertical ballast trim (`-0.50 N` hover, `-4.50 N` dive, `+3.50 N` rise). |
 | `gz::sim::systems::JointStatePublisher` | Model (`sub_unit_0_2`) | Publishes live joint states for all 14 moving joints. |
+| `rgbd_camera` sensor | `camera_link` | `/sub_unit_0_2/camera/image`, `/depth_image`, `/points`, `/camera_info` (RGB + float32 meter depth). |
 
 ---
 
@@ -88,7 +86,7 @@ https://github.com/user-attachments/assets/b49c78fc-18e8-4961-8bff-3d0fe957f036
 ### 1. Launch Gazebo
 
 ```bash
-rm -rf sub_unit_0_2_rov && git clone https://github.com/ShahariarMutaddain/sub_unit_0_2_rov.git
+git clone https://github.com/ShahariarMutaddain/sub_unit_0_2_rov.git
 cd sub_unit_0_2_rov
 export GZ_SIM_RESOURCE_PATH="$PWD:${GZ_SIM_RESOURCE_PATH}"
 gz sim -r robosub_pond.sdf
@@ -99,6 +97,42 @@ gz sim -r robosub_pond.sdf
 ```bash
 cd sub_unit_0_2_rov
 python3 sub_control.py
+```
+
+### 3. Open the Submarine Camera & Computer Vision Window (Third Terminal)
+
+Install vision packages once in WSL2:
+```bash
+pip install -r requirements_vision.txt
+# Optional (recommended for max FPS in Gazebo):
+sudo apt install -y python3-gz-transport13 python3-gz-msgs10
+```
+
+Launch the live **Object Detection + Distance Measurement** window alongside Gazebo:
+```bash
+cd sub_unit_0_2_rov
+python3 sub_vision.py --source gazebo
+```
+
+- **Inside Gazebo's own GUI** (alternative raw camera panel): click the top-right `⋮` Plugins menu -> **Image Display** -> select `/sub_unit_0_2/camera/image`.
+- **Vision window hotkeys:** `D` toggles RGB + Depth side-by-side, `O` toggles depth obstacle detection, `W` toggles underwater white-balance, `S` saves a PNG snapshot, `Q`/`Esc` quits.
+
+### Running on Real Submarine Hardware
+
+`sub_vision.py` and `vision_core.py` have zero Gazebo dependency when running on real hardware (Raspberry Pi 5 / Jetson / laptop):
+
+```bash
+# Intel RealSense D435/D455/D405 (aligned RGB + hardware depth in meters)
+python3 sub_vision.py --source realsense --underwater-wb
+
+# Standard USB / Pi / BlueRobotics camera (monocular pinhole distance fallback)
+python3 sub_vision.py --source 0 --hfov 80 --underwater-wb
+
+# With YOLOv8 / custom RoboSub weights (arbitrary objects + real depth distance)
+python3 sub_vision.py --source realsense --model yolov8n.pt
+
+# Headless JSON output on onboard computer
+python3 sub_vision.py --source realsense --headless --print-json
 ```
 
 ### Keyboard Controls
