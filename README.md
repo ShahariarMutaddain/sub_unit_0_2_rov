@@ -1,3 +1,13 @@
+
+
+https://github.com/user-attachments/assets/b49c78fc-18e8-4961-8bff-3d0fe957f036
+
+<img width="900" height="675" alt="front" src="https://github.com/user-attachments/assets/4babe4be-9c04-45ee-a7b2-e4cabe2fe880" />
+<img width="900" height="675" alt="right" src="https://github.com/user-attachments/assets/2831e70d-5ed2-41a1-99df-b6bdc69f39ce" />
+<img width="900" height="675" alt="iso" src="https://github.com/user-attachments/assets/5f252d93-d26f-4819-a9f2-8654f13ecad8" />
+<img width="900" height="675" alt="section_y" src="https://github.com/user-attachments/assets/f40f9fd4-07dc-479f-9252-544262beb45d" />
+<img width="900" height="675" alt="back" src="https://github.com/user-attachments/assets/1dbcc3e7-4170-44f8-b7fd-d3718af5b87e" />
+<img width="900" height="675" alt="top" src="https://github.com/user-attachments/assets/9264be73-ec82-4b14-a57e-911d4d69bccb" />
 # sub_unit_0_2 Underwater ROV
 
 4-thruster vectored underwater ROV with 4 ballast tanks, 8 ballast pumps, syntactic foam buoyancy blocks, and a 2-jaw front gripper claw — packaged with analytic STEP CAD, Gazebo Harmonic URDF/SDF simulation, and a WSL2 teleop controller.
@@ -78,17 +88,7 @@
 ### 1. Launch Gazebo
 
 ```bash
-rm -rf sub_unit_0_2_rov && git clone https://github.com/ShahariarMutaddain/sub_unit_0_2_rov.git<img width="900" height="675" alt="top" src="https://github.com/user-attachments/assets/3b114df1-35e4-460c-a4f7-4216617eca5f" />
-<img width="900" height="675" alt="front" src="https://github.com/user-attachments/assets/063a08bd-b102-4b01-bcde-73368ba2ea6e" />
-<img width="900" height="675" alt="right" src="https://github.com/user-attachments/assets/9cf50a95-fe3f-47e6-a8dc-f3b3f14a8a85" />
-<img width="900" height="675" alt="iso" src="https://github.com/user-attachments/assets/58fda146-2d4f-4752-b1f7-1a013ae06ef0" />
-<img width="900" height="675" alt="section_y" src="https://github.com/user-attachments/assets/1d5913d8-1d8d-43c4-a764-856f83112428" />
-<img width="900" height="675" alt="back" src="https://github.com/user-attachments/assets/4212dccc-5629-4525-9271-1760e26fb45f" />
-
-
-https://github.com/user-attachments/assets/9de5b07b-dd25-485c-8d1f-c8d4efe784f5
-
-
+rm -rf sub_unit_0_2_rov && git clone https://github.com/ShahariarMutaddain/sub_unit_0_2_rov.git
 cd sub_unit_0_2_rov
 export GZ_SIM_RESOURCE_PATH="$PWD:${GZ_SIM_RESOURCE_PATH}"
 gz sim -r robosub_pond.sdf
